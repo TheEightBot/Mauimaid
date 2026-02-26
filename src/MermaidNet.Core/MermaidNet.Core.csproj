@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <TargetFramework>net8.0</TargetFramework>
     <PackageId>MermaidNet.Core</PackageId>
     <Description>Platform-agnostic Mermaid DSL parser, layout engine, and rendering contracts for .NET</Description>
     <PackageTags>mermaid;diagram;flowchart;sequence;parser;layout;skiasharp;blazor</PackageTags>
