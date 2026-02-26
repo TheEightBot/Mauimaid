@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mermaid.js.org)",
+      "WebFetch(domain:deepwiki.com)",
+      "Bash(git -C /Users/mstonis/Developer/Mauimaid status)",
+      "Bash(git init)",
+      "Bash(git checkout -b main)",
+      "Bash(dotnet new sln --name MermaidNet)",
+      "Bash(dotnet sln add src/MermaidNet.Core/MermaidNet.Core.csproj)",
+      "Bash(dotnet sln add tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj)",
+      "Bash(git add -A)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
