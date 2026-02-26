@@ -10,7 +10,18 @@
       "Bash(dotnet sln add src/MermaidNet.Core/MermaidNet.Core.csproj)",
       "Bash(dotnet sln add tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj)",
       "Bash(git add -A)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git checkout -b development)",
+      "Bash(git checkout -b feature/phase-0-solution-setup)",
+      "Bash(dotnet restore MermaidNet.sln)",
+      "Bash(ls /Users/mstonis/Developer/Mauimaid/*.sln*)",
+      "Bash(dotnet new sln --name MermaidNet --force)",
+      "Bash(dotnet sln MermaidNet.sln add src/MermaidNet.Core/MermaidNet.Core.csproj tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj)",
+      "Bash(dotnet new sln -n MermaidNet -o . --force)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet sln MermaidNet.slnx add src/MermaidNet.Core/MermaidNet.Core.csproj tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj)",
+      "Bash(dotnet restore MermaidNet.slnx)",
+      "Bash(dotnet build MermaidNet.slnx -c Release)"
     ]
   }
 }

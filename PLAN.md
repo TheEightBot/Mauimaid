@@ -7,7 +7,7 @@ A cross-platform .NET library for rendering Mermaid diagrams natively:
 
 **Architecture at a glance:**
 ```
-MermaidNet.Core          (netstandard2.0; net8.0)  — parsing, AST, layout, abstract rendering
+MermaidNet.Core          (net8.0)  — parsing, AST, layout, abstract rendering
 MermaidNet.Rendering.Maui   (net8.0-android/ios/maccatalyst/windows) — SkiaSharp last-mile
 MermaidNet.Rendering.Blazor (net8.0, RCL)           — SVG string builder last-mile
 MermaidNet.Sample.Maui      sample MAUI app
@@ -20,19 +20,20 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 0 — Repository & Solution Setup
 > **Goal:** Clean repo with correct branch strategy, solution structure, and shared build config.
+> **Status: ✅ Complete**
 
 ### 0.1 Git Repository
-- [ ] Create new git repository (e.g. `mermaidnet`)
-- [ ] Create `development` branch from `main`/`master`
-- [ ] Create `feature/phase-0-solution-setup` branch from `development`
-- [ ] Add `.gitignore` (Visual Studio + .NET + JetBrains + macOS/Windows/Linux system files)
-- [ ] Add `.editorconfig` with consistent C# and XAML formatting rules
-- [ ] Add `LICENSE` file (MIT recommended)
-- [ ] Add top-level `README.md` with project overview and build instructions
+- [x] Create new git repository (e.g. `mermaidnet`)
+- [x] Create `development` branch from `main`/`master`
+- [x] Create `feature/phase-0-solution-setup` branch from `development`
+- [x] Add `.gitignore` (Visual Studio + .NET + JetBrains + macOS/Windows/Linux system files)
+- [x] Add `.editorconfig` with consistent C# and XAML formatting rules
+- [x] Add `LICENSE` file (MIT recommended)
+- [x] Add top-level `README.md` with project overview and build instructions
 
 ### 0.2 Solution & Directory Structure
-- [ ] Create `MermaidNet.sln` at solution root
-- [ ] Create directory structure:
+- [x] Create `MermaidNet.sln` at solution root (note: created as `MermaidNet.slnx` format)
+- [x] Create directory structure:
   ```
   /src
     /MermaidNet.Core
@@ -49,7 +50,7 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   ```
 
 ### 0.3 Shared Build Configuration
-- [ ] Create `Directory.Build.props` at solution root with:
+- [x] Create `Directory.Build.props` at solution root with:
   - Shared `<Version>0.1.0-alpha.1</Version>`
   - `<Authors>`, `<Company>`, `<Copyright>`
   - `<PackageLicenseExpression>MIT</PackageLicenseExpression>`
@@ -62,10 +63,10 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`
   - Reference `Microsoft.SourceLink.GitHub` v8+
 - [ ] Create `Directory.Build.targets` (optional, for shared post-build steps)
-- [ ] Create `Directory.Packages.props` for Central Package Management (CPM) — pin all NuGet versions
+- [x] Create `Directory.Packages.props` for Central Package Management (CPM) — pin all NuGet versions
 
 ### 0.4 CI/CD Skeleton
-- [ ] Create `.github/workflows/ci.yml` with:
+- [x] Create `.github/workflows/ci.yml` with:
   - Trigger on push to `development` and all `feature/*` branches
   - Steps: checkout → setup .NET 8 → restore → build → test
   - `ContinuousIntegrationBuild=true` MSBuild property
