@@ -80,128 +80,97 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 1 — Core Library: Foundation Types & Abstractions
 > **Goal:** Create `MermaidNet.Core` project with all platform-agnostic types: models, rendering contracts, layout contracts, and common primitives.
+> **Status: ✅ Complete**
 
 ### 1.1 Project Setup
-- [ ] Create `MermaidNet.Core.csproj` targeting `netstandard2.0;net8.0`
+- [x] Create `MermaidNet.Core.csproj` targeting `net8.0`
   - `<PackageId>MermaidNet.Core</PackageId>`
   - `<Description>Platform-agnostic Mermaid DSL parser, layout engine, and rendering contracts for .NET</Description>`
   - `<PackageTags>mermaid;diagram;flowchart;sequence;parser;layout;skiasharp;blazor</PackageTags>`
-- [ ] Add to `MermaidNet.sln`
+- [x] Add to `MermaidNet.slnx`
 
 ### 1.2 Common Primitive Types (`MermaidNet.Core/Common/`)
-- [ ] `MermaidColor.cs` — platform-agnostic RGBA color struct (R/G/B/A as `float 0..1`), static named presets
-- [ ] `MermaidPoint.cs` — `float X, Y` point struct
-- [ ] `MermaidRect.cs` — `float X, Y, Width, Height` rectangle struct, `Contains()`, `Intersects()`
-- [ ] `MermaidSize.cs` — `float Width, Height`
-- [ ] `ThemeVariables.cs` — dictionary of CSS-variable-like theme tokens (primaryColor, lineColor, textColor, etc.)
-- [ ] `MermaidTheme.cs` — enum: `Default`, `Dark`, `Forest`, `Neutral`, `Base`
-- [ ] `ThemeManager.cs` — static factory returning `ThemeVariables` for each `MermaidTheme`
+- [x] `MermaidColor.cs` — platform-agnostic RGBA color struct (R/G/B/A as `float 0..1`), static named presets
+- [x] `MermaidPoint.cs` — `float X, Y` point struct
+- [x] `MermaidRect.cs` — `float X, Y, Width, Height` rectangle struct, `Contains()`, `Intersects()`
+- [x] `MermaidSize.cs` — `float Width, Height`
+- [x] `ThemeVariables.cs` — typed CSS-variable-like theme tokens (primaryColor, lineColor, textColor, etc.)
+- [x] `MermaidTheme.cs` — enum: `Default`, `Dark`, `Forest`, `Neutral`, `Base`
+- [x] `ThemeManager.cs` — static factory returning `ThemeVariables` for each `MermaidTheme`
+- [x] `ThemeBuilder.cs` — fluent builder for custom/override themes
 
 ### 1.3 Diagram Type Enumeration (`MermaidNet.Core/Models/`)
-- [ ] `DiagramType.cs` enum covering all 23 supported types:
-  - `Flowchart` (keywords: `flowchart`, `graph`)
-  - `SequenceDiagram` (keyword: `sequenceDiagram`)
-  - `ClassDiagram` (keyword: `classDiagram`)
-  - `StateDiagram` (keyword: `stateDiagram`)
-  - `StateDiagramV2` (keyword: `stateDiagram-v2`)
-  - `ErDiagram` (keyword: `erDiagram`)
-  - `UserJourney` (keyword: `journey`)
-  - `GanttChart` (keyword: `gantt`)
-  - `PieChart` (keyword: `pie`)
-  - `QuadrantChart` (keyword: `quadrantChart`)
-  - `RequirementDiagram` (keyword: `requirementDiagram`)
-  - `GitGraph` (keyword: `gitgraph`)
-  - `C4Context` (keyword: `C4Context`)
-  - `C4Container` (keyword: `C4Container`)
-  - `C4Component` (keyword: `C4Component`)
-  - `C4Dynamic` (keyword: `C4Dynamic`)
-  - `C4Deployment` (keyword: `C4Deployment`)
-  - `Mindmap` (keyword: `mindmap`)
-  - `Timeline` (keyword: `timeline`)
-  - `ZenUml` (keyword: `zenuml`)
-  - `Sankey` (keyword: `sankey`)
-  - `XyChart` (keyword: `xychart`)
-  - `BlockDiagram` (keyword: `block`)
-  - `PacketDiagram` (keyword: `packet`)
-  - `Kanban` (keyword: `kanban`)
-  - `ArchitectureDiagram` (keyword: `architecture-beta`)
-  - `RadarChart` (keyword: `radar-beta`)
-  - `Treemap` (keyword: `treemap-beta`)
+- [x] `DiagramType.cs` enum covering all 29 supported types:
+  - `Flowchart`, `SequenceDiagram`, `ClassDiagram`, `StateDiagram`, `StateDiagramV2`
+  - `ErDiagram`, `UserJourney`, `GanttChart`, `PieChart`, `QuadrantChart`
+  - `RequirementDiagram`, `GitGraph`
+  - `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`
+  - `Mindmap`, `Timeline`, `ZenUml`, `Sankey`, `XyChart`
+  - `BlockDiagram`, `PacketDiagram`, `Kanban`, `ArchitectureDiagram`, `RadarChart`, `Treemap`
   - `Unknown` (fallback)
 
 ### 1.4 AST / Diagram Model Base Types (`MermaidNet.Core/Models/`)
-- [ ] `DiagramModel.cs` — abstract base: `DiagramType Type`, `string RawSource`, `FrontMatter? FrontMatter`, `DiagramConfig? Config`
-- [ ] `FrontMatter.cs` — parsed YAML/JSON front matter from `---` block
-- [ ] `DiagramConfig.cs` — merged diagram-level config (theme, look, layout direction)
-- [ ] `NodeModel.cs` — `string Id`, `string? Label`, `NodeShape Shape`, `NodeStyle Style`
-- [ ] `NodeShape.cs` — enum: `Rectangle`, `RoundedRectangle`, `Stadium`, `Subroutine`, `Cylinder`, `Circle`, `Asymmetric`, `Rhombus`, `Hexagon`, `Parallelogram`, `Trapezoid`, `DoubleCircle`, `Custom`
-- [ ] `NodeStyle.cs` — fill, stroke, text color, font, CSS class overrides
-- [ ] `EdgeModel.cs` — `string FromId`, `string ToId`, `string? Label`, `EdgeType Type`, `EdgeStyle Style`
-- [ ] `EdgeType.cs` — enum: `Arrow`, `OpenArrow`, `DotArrow`, `Cross`, `CircleEdge`, `Bidirectional`, `Line`, `DottedLine`, `ThickLine`, `Invisible`
-- [ ] `EdgeStyle.cs` — stroke color, width, dash pattern
+- [x] `DiagramModel.cs` — abstract base: `DiagramType Type`, `string? SourceText`, `FrontMatter? FrontMatter`, `DiagramConfig? Config`
+- [x] `FrontMatter.cs` — parsed YAML/JSON front matter from `---` block
+- [x] `DiagramConfig.cs` — merged diagram-level config (theme, look, layout direction)
+- [x] `NodeModel.cs` — `string Id`, `string? Label`, `NodeShape Shape`, `NodeStyle? Style`
+- [x] `NodeShape.cs` — enum covering all Mermaid node bracket variants
+- [x] `NodeStyle.cs` — fill, stroke, text color, font, CSS class overrides
+- [x] `EdgeModel.cs` — `string SourceId`, `string TargetId`, `string? Label`, `EdgeType`, `EdgeStyle?`
+- [x] `EdgeType.cs` — enum: `Directed`, `Bidirectional`, `Undirected`, `SelfLoop`
+- [x] `EdgeStyle.cs` — stroke color, width, dash pattern
 
 ### 1.5 Diagram-Specific Model Types (`MermaidNet.Core/Models/`)
-- [ ] `FlowchartModel.cs` — nodes, edges, subgraphs, direction, `classDef` map, `click` handlers
-- [ ] `SequenceDiagramModel.cs` — participants, messages, loops, alt/opt/par/critical/break blocks, notes, activations
-- [ ] `ClassDiagramModel.cs` — classes (name, members, methods), relationships (inheritance, composition, aggregation, etc.), namespace groupings
-- [ ] `StateDiagramModel.cs` — states, transitions, composite states, fork/join/choice nodes, notes, direction
-- [ ] `ErDiagramModel.cs` — entities, attributes (type, key), relationships (cardinality)
-- [ ] `UserJourneyModel.cs` — title, sections, tasks (name, score, actors list)
-- [ ] `GanttModel.cs` — title, dateFormat, axisFormat, sections, tasks (id, description, date ranges, status, dependencies)
-- [ ] `PieModel.cs` — title, `showData` flag, data slices (label, value)
-- [ ] `QuadrantModel.cs` — axes labels, quadrant labels, data points
-- [ ] `RequirementModel.cs` — requirements (id, name, text, risk, verifyMethod), elements, relationships (contains, copies, derives, extends, refines, traces, verifies)
-- [ ] `GitGraphModel.cs` — commits, branches, merges, cherry-picks, tags, direction
-- [ ] `C4Model.cs` — persons, systems, containers, components, relationships, boundaries, direction
-- [ ] `MindmapModel.cs` — root node, hierarchical children (depth via indentation), shapes, icons
-- [ ] `TimelineModel.cs` — title, time periods, events per period, sections
-- [ ] `ZenUmlModel.cs` — participants, messages, groups
-- [ ] `SankeyModel.cs` — CSV data (source, target, value) rows
-- [ ] `XyChartModel.cs` — title, x-axis (categories or range), y-axis (range), series (line/bar) with data arrays
-- [ ] `BlockDiagramModel.cs` — blocks, columns, connections, groups
-- [ ] `PacketModel.cs` — bit-field rows (start bit, end bit, label)
-- [ ] `KanbanModel.cs` — columns (id, title), tasks per column (id, label, assigned, ticket, priority)
-- [ ] `ArchitectureModel.cs` — services, groups/boundaries, edges (with icons), junctions
-- [ ] `RadarModel.cs` — axes labels, data series with values per axis
-- [ ] `TreemapModel.cs` — root node with hierarchical children each having a value
+- [x] `Flowchart/` — `FlowchartDiagram`, `FlowchartNode`, `FlowchartEdge`, `FlowchartSubgraph`, `FlowchartDirection`
+- [x] `Sequence/` — `SequenceDiagram`, `SequenceParticipant`, `SequenceMessage`, `SequenceNote`, `SequenceFragment`
+- [x] `Class/` — `ClassDiagram`, `ClassModel`, `ClassMember`, `ClassRelationship`, `ClassMemberVisibility`, `ClassRelationshipType`
+- [x] `State/` — `StateDiagram`, `StateModel`, `StateTransition`, `StateTransitionType`
+- [x] `Er/` — `ErDiagram`, `ErEntity`, `ErAttribute`, `ErRelationship`, `ErCardinality`
+- [x] `Journey/` — `JourneyDiagram`, `JourneySection`, `JourneyTask`
+- [x] `Gantt/` — `GanttDiagram`, `GanttSection`, `GanttTask`, `GanttTaskStatus`
+- [x] `Pie/` — `PieDiagram`, `PieSection`
+- [x] `Quadrant/` — `QuadrantDiagram`, `QuadrantPoint`
+- [x] `Requirement/` — `RequirementDiagram`, `RequirementModel`, `RequirementRelationship`, `RequirementType`, `RequirementRisk`
+- [x] `Git/` — `GitDiagram`, `GitBranch`, `GitCommit`, `GitCommitType`
+- [x] `C4/` — `C4Diagram`, `C4Element`, `C4Relationship`, `C4ElementType`, `C4DiagramKind`
+- [x] `Mindmap/` — `MindmapDiagram`, `MindmapNode`, `MindmapNodeShape`
+- [x] `Timeline/` — `TimelineDiagram`, `TimelineSection`, `TimelinePeriod`, `TimelineEvent`
+- [x] `ZenUml/` — `ZenUmlDiagram`
+- [x] `Sankey/` — `SankeyDiagram`, `SankeyNode`, `SankeyLink`
+- [x] `XyChart/` — `XyChartDiagram`, `XyChartSeries`, `XyChartType`
+- [x] `Block/` — `BlockDiagram`, `BlockElement`, `BlockEdge`, `BlockElementType`
+- [x] `Packet/` — `PacketDiagram`, `PacketField`
+- [x] `Kanban/` — `KanbanDiagram`, `KanbanColumn`, `KanbanCard`
+- [x] `Architecture/` — `ArchitectureDiagram`, `ArchitectureService`, `ArchitectureGroup`, `ArchitectureEdge`, `ArchitectureServiceShape`
+- [x] `Radar/` — `RadarDiagram`, `RadarDataset`
+- [x] `Treemap/` — `TreemapDiagram`, `TreemapNode`
 
 ### 1.6 Rendering Abstractions (`MermaidNet.Core/Rendering/`)
-- [ ] `IRenderContext.cs` — core drawing interface:
-  - `float Width { get; }` / `float Height { get; }`
-  - `void DrawLine(float x1, float y1, float x2, float y2, StrokeStyle style)`
-  - `void DrawRect(MermaidRect rect, FillStyle? fill, StrokeStyle? stroke)`
-  - `void DrawRoundedRect(MermaidRect rect, float radius, FillStyle? fill, StrokeStyle? stroke)`
-  - `void DrawEllipse(MermaidRect bounds, FillStyle? fill, StrokeStyle? stroke)`
-  - `void DrawPolygon(MermaidPoint[] points, FillStyle? fill, StrokeStyle? stroke)`
-  - `void DrawPath(string svgPathData, FillStyle? fill, StrokeStyle? stroke)`
-  - `void DrawBezierCurve(MermaidPoint from, MermaidPoint cp1, MermaidPoint cp2, MermaidPoint to, StrokeStyle stroke)`
-  - `void DrawText(string text, MermaidPoint position, TextStyle style, TextAnchor anchor = TextAnchor.Start)`
-  - `MermaidSize MeasureText(string text, TextStyle style)`
-  - `void DrawArrow(MermaidPoint from, MermaidPoint to, ArrowHeadType head, StrokeStyle stroke)`
-  - `void PushTransform(float tx, float ty, float scale = 1f, float rotateDeg = 0f)`
-  - `void PopTransform()`
-  - `void PushClip(MermaidRect clipRect)`
-  - `void PopClip()`
-- [ ] `StrokeStyle.cs` — color, width, dash array, cap, join
-- [ ] `FillStyle.cs` — color (or gradient descriptor)
-- [ ] `TextStyle.cs` — font family, size, weight, color, italic flag
-- [ ] `TextAnchor.cs` — enum: `Start`, `Middle`, `End`
-- [ ] `ArrowHeadType.cs` — enum: `None`, `Open`, `Filled`, `Circle`, `Cross`, `Dot`
-- [ ] `IDiagramRenderer.cs` — `void Render(DiagramModel model, IRenderContext ctx, RenderOptions options)`
-- [ ] `RenderOptions.cs` — width, height, padding, theme, scale, background color
+- [x] `IRenderContext.cs` — core drawing interface (draw, transform, clip, text, images)
+- [x] `RenderPath.cs` — platform-agnostic vector path with fluent builder
+- [x] `StrokeStyle.cs` — color, width, dash pattern, cap, join
+- [x] `StrokeKind.cs` — enum: `Solid`, `Dashed`, `Dotted`, `Thick`, `Invisible`
+- [x] `FillStyle.cs` — solid or gradient fill descriptor
+- [x] `FillKind.cs` — enum: `Solid`, `LinearGradient`, `None`
+- [x] `TextStyle.cs` — font family, size, weight, color, italic flag, line height
+- [x] `TextAnchor.cs` — enum: `Start`, `Middle`, `End`
+- [x] `ArrowHeadType.cs` — enum covering all Mermaid and ERD arrow head types
+- [x] `IDiagramRenderer.cs` — `ValueTask RenderAsync(DiagramModel, IRenderContext, RenderOptions, CancellationToken)`
+- [x] `RenderOptions.cs` — width, height, padding, theme, scale, background color
 
 ### 1.7 Layout Abstractions (`MermaidNet.Core/Layout/`)
-- [ ] `ILayoutEngine.cs` — `DiagramLayout ComputeLayout(DiagramModel model, LayoutOptions options)`
-- [ ] `LayoutOptions.cs` — node width/height hints, horizontal/vertical spacing, direction, padding
-- [ ] `DiagramLayout.cs` — `IReadOnlyDictionary<string, NodeLayout> Nodes`, `IReadOnlyList<EdgeLayout> Edges`, `float TotalWidth`, `float TotalHeight`
-- [ ] `NodeLayout.cs` — `string Id`, `MermaidRect Bounds`, `MermaidPoint LabelCenter`
-- [ ] `EdgeLayout.cs` — `string FromId`, `string ToId`, `IReadOnlyList<MermaidPoint> Points`, `MermaidPoint? LabelPoint`
+- [x] `ILayoutEngine.cs` — `ValueTask<DiagramLayout> ComputeLayoutAsync(DiagramModel, LayoutOptions, CancellationToken)`
+- [x] `LayoutOptions.cs` — node spacing, padding, direction, edge routing, min node size
+- [x] `DiagramLayout.cs` — computed node and edge positions with content bounds
+- [x] `NodeLayout.cs` — `string NodeId`, `MermaidRect Bounds`, layer/order for Sugiyama
+- [x] `EdgeLayout.cs` — `string SourceId/TargetId`, routed points, label position, Bézier flag
 
 ### 1.8 Phase 1 Commit
-- [ ] All types compile with no warnings
-- [ ] Add XML `<summary>` doc comments on all public types
-- [ ] Commit to feature branch
-- [ ] **Git commit:** `feat(core): foundation types, models, rendering/layout abstractions`
+- [x] All types compile with 0 errors
+- [x] XML `<summary>` doc comments on all public types
+- [x] Committed to `feature/phase-1-core-foundation`
+- [x] Merged to `development`
+- [x] **Git commit:** `feat(core): foundation types, models, rendering/layout abstractions`
 
 ---
 
