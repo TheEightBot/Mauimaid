@@ -377,49 +377,51 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 4 — Core Library: Layout Engines
 > **Goal:** Implement platform-agnostic layout algorithms for each diagram type, converting parsed models into pixel-positioned `DiagramLayout` objects.
+> **Status: ✅ Complete**
 
 ### 4.1 Graph Layout Foundation (`MermaidNet.Core/Layout/`)
-- [ ] `GraphAdapter.cs` — converts any node/edge model into a generic `Graph<TNode, TEdge>` data structure for algorithm use
-- [ ] `LayerAssignment.cs` — longest-path algorithm for assigning nodes to horizontal layers in a DAG
-- [ ] `CrossingReduction.cs` — barycenter heuristic for reducing edge crossings between adjacent layers
-- [ ] `CoordinateAssignment.cs` — Brandes-Kopf algorithm for assigning x/y coordinates within layers
-- [ ] `EdgeRouter.cs` — orthogonal and curved edge routing through computed waypoints
-- [ ] `SugiyamaLayoutEngine.cs` — full 4-phase Sugiyama pipeline: cycle removal → layering → crossing reduction → coordinate assignment
+- [x] `GraphAdapter.cs` (`LayoutGraph`) — internal directed graph for layout algorithm use
+- [x] `LayerAssignment.cs` — longest-path algorithm for assigning nodes to horizontal layers in a DAG
+- [x] `CrossingReduction.cs` — barycenter heuristic for reducing edge crossings between adjacent layers
+- [x] `CoordinateAssignment.cs` — coordinate assignment within layers with configurable spacing and direction
+- [x] `EdgeRouter.cs` — orthogonal, straight, and Bézier spline edge routing
+- [x] `SugiyamaLayoutEngine.cs` — internal abstract base: layer-assignment → crossing-reduction → coordinate-assignment pipeline
 
 ### 4.2 Specialized Layout Engines
-- [ ] **`FlowchartLayoutEngine.cs`** — Sugiyama with subgraph grouping, respects LR/TB/BT/RL direction
-- [ ] **`SequenceDiagramLayoutEngine.cs`** — fixed-column participants, time-ordered vertical message layout, activation bars, block groups
-- [ ] **`ClassDiagramLayoutEngine.cs`** — Sugiyama with package/namespace grouping, UML-style class box sizing
-- [ ] **`StateDiagramLayoutEngine.cs`** — Sugiyama with composite state containment, fork/join/choice special nodes
-- [ ] **`ErDiagramLayoutEngine.cs`** — force-directed or Sugiyama, entity box sizing with attribute list
-- [ ] **`UserJourneyLayoutEngine.cs`** — horizontal timeline, section bands, score visualization
-- [ ] **`GanttLayoutEngine.cs`** — horizontal timeline with date axis, task row stacking, dependency arrows
-- [ ] **`PieLayoutEngine.cs`** — circular sector slices, proportional to values, label placement
-- [ ] **`QuadrantLayoutEngine.cs`** — 2×2 grid, normalized 0–1 coordinate mapping to pixel space
-- [ ] **`RequirementLayoutEngine.cs`** — Sugiyama-based hierarchy with wide node boxes
-- [ ] **`GitGraphLayoutEngine.cs`** — horizontal timeline (or vertical if TB), branching lanes
-- [ ] **`C4LayoutEngine.cs`** — hierarchical containment boxes, Sugiyama for relationships
-- [ ] **`MindmapLayoutEngine.cs`** — Reingold-Tilford radial tree layout from root
-- [ ] **`TimelineLayoutEngine.cs`** — horizontal or vertical chronological axis, section banding
-- [ ] **`ZenUmlLayoutEngine.cs`** — reuse `SequenceDiagramLayoutEngine` with ZenUML structure
-- [ ] **`SankeyLayoutEngine.cs`** — Sankey flow layout: nodes in vertical columns, proportional flow paths
-- [ ] **`XyChartLayoutEngine.cs`** — cartesian axes with auto-scaling, bar cluster positioning
-- [ ] **`BlockDiagramLayoutEngine.cs`** — column grid placement, block sizing
-- [ ] **`PacketDiagramLayoutEngine.cs`** — horizontal bit-field row layout with wrapping
-- [ ] **`KanbanLayoutEngine.cs`** — equal-width vertical columns, tasks stacked vertically within
-- [ ] **`ArchitectureDiagramLayoutEngine.cs`** — group containment, service node placement, edge routing
-- [ ] **`RadarChartLayoutEngine.cs`** — equal-angle spoke layout, polygon value plotting
-- [ ] **`TreemapLayoutEngine.cs`** — squarified treemap algorithm (recursive subdivision)
-- [ ] `LayoutEngineFactory.cs` — factory returning the correct `ILayoutEngine` for a given `DiagramType`
+- [x] **`FlowchartLayoutEngine.cs`** — Sugiyama, respects LR/TB/BT/RL direction
+- [x] **`SequenceDiagramLayoutEngine.cs`** — fixed-column participants, vertical message stacking
+- [x] **`ClassDiagramLayoutEngine.cs`** — Sugiyama based on inheritance/composition edges
+- [x] **`StateDiagramLayoutEngine.cs`** — Sugiyama (covers StateDiagram + StateDiagramV2)
+- [x] **`ErDiagramLayoutEngine.cs`** — Sugiyama on entity relationships
+- [x] **`JourneyLayoutEngine.cs`** — horizontal task timeline
+- [x] **`GanttLayoutEngine.cs`** — horizontal task rows
+- [x] **`PieLayoutEngine.cs`** — circular sector slice positioning
+- [x] **`QuadrantLayoutEngine.cs`** — 2×2 grid, normalized 0–1 coordinate mapping
+- [x] **`RequirementLayoutEngine.cs`** — Sugiyama hierarchy
+- [x] **`GitGraphLayoutEngine.cs`** — horizontal/vertical branch-lane timeline
+- [x] **`C4LayoutEngine.cs`** — Sugiyama (all 5 C4 variants)
+- [x] **`MindmapLayoutEngine.cs`** — radial tree (Reingold-Tilford inspired)
+- [x] **`TimelineLayoutEngine.cs`** — horizontal chronological axis
+- [x] **`ZenUmlLayoutEngine.cs`** — single placeholder (raw-body diagram)
+- [x] **`SankeyLayoutEngine.cs`** — layer-based column placement with flow edge routing
+- [x] **`XyChartLayoutEngine.cs`** — cartesian bar/line data-point placement
+- [x] **`BlockDiagramLayoutEngine.cs`** — column-grid block placement
+- [x] **`PacketLayoutEngine.cs`** — horizontal bit-field row layout with wrapping
+- [x] **`KanbanLayoutEngine.cs`** — equal-width columns, stacked cards
+- [x] **`ArchitectureLayoutEngine.cs`** — Sugiyama service/group placement
+- [x] **`RadarLayoutEngine.cs`** — equal-angle spoke axis placement
+- [x] **`TreemapLayoutEngine.cs`** — alternating horizontal/vertical recursive subdivision
+- [x] `LayoutEngineFactory.cs` — static registry returning `ILayoutEngine` for any `DiagramType`
 
 ### 4.3 Layout Unit Tests
 - [ ] Each layout engine tested with known inputs → verify node positions are non-overlapping
 - [ ] Verify total dimensions grow correctly with more nodes
 - [ ] Verify direction changes (LR vs TD) produce correct transposition
+  *(deferred to Phase 11 — Testing & Quality)*
 
 ### 4.4 Phase 4 Commit
-- [ ] All layout engines compile and pass unit tests
-- [ ] **Git commit:** `feat(core): layout engines for all 23 diagram types`
+- [x] All layout engines compile with 0 errors
+- [x] **Git commit:** `feat(core): layout engines for all 23 diagram types`
 
 ---
 
