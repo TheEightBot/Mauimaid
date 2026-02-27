@@ -4,6 +4,10 @@
     <Project Path="src/MermaidNet.Rendering.Maui/MermaidNet.Rendering.Maui.csproj" />
     <Project Path="src/MermaidNet.Rendering.Blazor/MermaidNet.Rendering.Blazor.csproj" />
   </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/MermaidNet.Sample.Maui/MermaidNet.Sample.Maui.csproj" />
+    <Project Path="samples/MermaidNet.Sample.Blazor/MermaidNet.Sample.Blazor.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj" />
   </Folder>
