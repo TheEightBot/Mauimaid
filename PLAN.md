@@ -429,49 +429,49 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 > **Goal:** Implement `IDiagramRenderer` for each diagram type. These renderers call the layout engine to get positions, then call `IRenderContext` methods to describe the drawing — completely platform-agnostic.
 
 ### 5.1 Renderer Base Infrastructure
-- [ ] `DiagramRendererBase.cs` — abstract base with helpers:
+- [x] `DiagramRendererBase.cs` — abstract base with helpers:
   - `DrawNodeBox(IRenderContext, NodeLayout, NodeModel, ThemeVariables)` — dispatches to correct shape renderer
   - `DrawEdgeLine(IRenderContext, EdgeLayout, EdgeModel, ThemeVariables)` — handles all edge types + arrowheads
   - `DrawLabel(IRenderContext, string text, MermaidPoint center, TextStyle)` — centered text with optional background
   - `DrawArrowHead(IRenderContext, MermaidPoint tip, float angleDeg, ArrowHeadType, FillStyle)`
   - `DrawDiamond(IRenderContext, MermaidRect, FillStyle?, StrokeStyle?)`
-- [ ] `NodeShapeRenderer.cs` — renders each `NodeShape` variant:
+- [x] `NodeShapeRenderer.cs` — renders each `NodeShape` variant:
   - Rectangle, RoundedRectangle, Stadium (rounded ends), Subroutine (double vertical bars), Cylinder, Circle, Asymmetric, Rhombus, Hexagon, Parallelogram, Trapezoid, DoubleCircle
-- [ ] `RendererFactory.cs` — returns the correct `IDiagramRenderer` for a given `DiagramType`
+- [x] `RendererFactory.cs` — returns the correct `IDiagramRenderer` for a given `DiagramType`
 
 ### 5.2 Individual Diagram Renderers
-- [ ] **`FlowchartRenderer.cs`** — nodes (all shapes), edges (all types), edge labels, subgraph borders + labels
-- [ ] **`SequenceDiagramRenderer.cs`** — participant boxes/lifelines, message arrows (sync/async/return/cross/circle), activation bars, loop/alt/par/break box borders + labels, notes, autonumbers
-- [ ] **`ClassDiagramRenderer.cs`** — class boxes (header + members + methods sections), relationship lines (6 types) with correct arrowheads, cardinality labels, package/namespace frames
-- [ ] **`StateDiagramRenderer.cs`** — state rounded boxes, transitions with labels, composite state frames, fork/join bars, start/end filled circles, choice diamonds, concurrency dividers
-- [ ] **`ErDiagramRenderer.cs`** — entity tables with attribute rows, relationship lines with crow's-foot notation at both ends
-- [ ] **`UserJourneyRenderer.cs`** — section bands, task bars colored by score (gradient), actor icons/labels, score text
-- [ ] **`GanttRenderer.cs`** — date axis with tick marks + labels, today marker, section rows, task bars (filled/outline/milestone diamond), dependency arrows, critical path highlighting
-- [ ] **`PieRenderer.cs`** — colored sector slices with outlines, percentage/value labels, legend, optional `showData` overlay
-- [ ] **`QuadrantChartRenderer.cs`** — 4-quadrant grid lines, axis labels, quadrant background fills, data points as labeled dots
-- [ ] **`RequirementRenderer.cs`** — requirement boxes (type in header, id/text/risk/verify in body), element boxes, relationship lines with labels
-- [ ] **`GitGraphRenderer.cs`** — commit dots on branch lanes, branch lane lines, merge connections, tag badges, branch name labels
-- [ ] **`C4Renderer.cs`** — C4 shape types (person = stick figure box, system = blue box, external = grey box), boundary dashed frames, relationship arrows with labels + technology text
-- [ ] **`MindmapRenderer.cs`** — root node in center, radial branches, child nodes sized by depth, connecting curved lines, icon rendering
-- [ ] **`TimelineRenderer.cs`** — horizontal or vertical axis, section bands, event boxes stacked on time point, connecting lines to axis
-- [ ] **`ZenUmlRenderer.cs`** — reuse sequence renderer adapted for ZenUML structural model
-- [ ] **`SankeyRenderer.cs`** — vertical node boxes with proportional height, cubic Bezier flow paths with proportional width + transparency
-- [ ] **`XyChartRenderer.cs`** — cartesian grid, x-axis category labels or numeric ticks, y-axis numeric ticks + gridlines, line series with dots, bar series with fill colors
-- [ ] **`BlockDiagramRenderer.cs`** — rectangular blocks in grid columns, connection lines with optional labels, group frames
-- [ ] **`PacketRenderer.cs`** — horizontal bit-field rows, bit-range boxes with labels + bit numbers above
-- [ ] **`KanbanRenderer.cs`** — column headers, task cards (border + label + metadata chips), column dividers
-- [ ] **`ArchitectureRenderer.cs`** — service boxes with icons, group boundary dashed boxes, edge lines with directional arrowheads + labels
-- [ ] **`RadarChartRenderer.cs`** — radial spoke lines, axis labels at tips, polygon area per series (filled + stroked), legend
-- [ ] **`TreemapRenderer.cs`** — recursive filled rectangles, text labels scaled to fit, color coding by depth/value
+- [x] **`FlowchartRenderer.cs`** — nodes (all shapes), edges (all types), edge labels, subgraph borders + labels
+- [x] **`SequenceDiagramRenderer.cs`** — participant boxes/lifelines, message arrows (sync/async/return/cross/circle), activation bars, loop/alt/par/break box borders + labels, notes, autonumbers
+- [x] **`ClassDiagramRenderer.cs`** — class boxes (header + members + methods sections), relationship lines (6 types) with correct arrowheads, cardinality labels, package/namespace frames
+- [x] **`StateDiagramRenderer.cs`** — state rounded boxes, transitions with labels, composite state frames, fork/join bars, start/end filled circles, choice diamonds, concurrency dividers
+- [x] **`ErDiagramRenderer.cs`** — entity tables with attribute rows, relationship lines with crow's-foot notation at both ends
+- [x] **`UserJourneyRenderer.cs`** — section bands, task bars colored by score (gradient), actor icons/labels, score text
+- [x] **`GanttRenderer.cs`** — date axis with tick marks + labels, today marker, section rows, task bars (filled/outline/milestone diamond), dependency arrows, critical path highlighting
+- [x] **`PieRenderer.cs`** — colored sector slices with outlines, percentage/value labels, legend, optional `showData` overlay
+- [x] **`QuadrantChartRenderer.cs`** — 4-quadrant grid lines, axis labels, quadrant background fills, data points as labeled dots
+- [x] **`RequirementRenderer.cs`** — requirement boxes (type in header, id/text/risk/verify in body), element boxes, relationship lines with labels
+- [x] **`GitGraphRenderer.cs`** — commit dots on branch lanes, branch lane lines, merge connections, tag badges, branch name labels
+- [x] **`C4Renderer.cs`** — C4 shape types (person = stick figure box, system = blue box, external = grey box), boundary dashed frames, relationship arrows with labels + technology text
+- [x] **`MindmapRenderer.cs`** — root node in center, radial branches, child nodes sized by depth, connecting curved lines, icon rendering
+- [x] **`TimelineRenderer.cs`** — horizontal or vertical axis, section bands, event boxes stacked on time point, connecting lines to axis
+- [x] **`ZenUmlRenderer.cs`** — reuse sequence renderer adapted for ZenUML structural model
+- [x] **`SankeyRenderer.cs`** — vertical node boxes with proportional height, cubic Bezier flow paths with proportional width + transparency
+- [x] **`XyChartRenderer.cs`** — cartesian grid, x-axis category labels or numeric ticks, y-axis numeric ticks + gridlines, line series with dots, bar series with fill colors
+- [x] **`BlockDiagramRenderer.cs`** — rectangular blocks in grid columns, connection lines with optional labels, group frames
+- [x] **`PacketRenderer.cs`** — horizontal bit-field rows, bit-range boxes with labels + bit numbers above
+- [x] **`KanbanRenderer.cs`** — column headers, task cards (border + label + metadata chips), column dividers
+- [x] **`ArchitectureRenderer.cs`** — service boxes with icons, group boundary dashed boxes, edge lines with directional arrowheads + labels
+- [x] **`RadarChartRenderer.cs`** — radial spoke lines, axis labels at tips, polygon area per series (filled + stroked), legend
+- [x] **`TreemapRenderer.cs`** — recursive filled rectangles, text labels scaled to fit, color coding by depth/value
 
 ### 5.3 Renderer Test Coverage
-- [ ] Snapshot tests: render each diagram type to SVG (via a test `IRenderContext`) and compare to expected output
-- [ ] Verify no renderer crashes on minimally valid model
-- [ ] Verify label truncation / wrapping behavior
+- [x] Snapshot tests: render each diagram type to SVG (via a test `IRenderContext`) and compare to expected output
+- [x] Verify no renderer crashes on minimally valid model
+- [x] Verify label truncation / wrapping behavior
 
 ### 5.4 Phase 5 Commit
-- [ ] All renderers compile and pass snapshot tests
-- [ ] **Git commit:** `feat(core): complete diagram renderers for all 23 diagram types`
+- [x] All renderers compile and pass snapshot tests
+- [x] **Git commit:** `feat(core): complete diagram renderers for all 23 diagram types`
 
 ---
 
