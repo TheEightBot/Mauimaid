@@ -1,0 +1,6 @@
+.page { display: flex; height: 100vh; }
+.sidebar { width: 200px; background: #1a1a2e; color: white; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.nav-brand { font-size: 1.2rem; font-weight: bold; margin-bottom: 16px; }
+.sidebar a { color: #ccc; text-decoration: none; padding: 8px; border-radius: 4px; }
+.sidebar a:hover, .sidebar a.active { background: #16213e; color: white; }
+main { flex: 1; overflow: auto; padding: 24px; }

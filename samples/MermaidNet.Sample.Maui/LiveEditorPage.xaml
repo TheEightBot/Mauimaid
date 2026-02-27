@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maui="clr-namespace:MermaidNet.Rendering.Maui;assembly=MermaidNet.Rendering.Maui"
+             x:Class="MermaidNet.Sample.Maui.LiveEditorPage"
+             Title="Live Editor">
+
+    <Grid RowDefinitions="*,*,Auto">
+        <!-- Editor -->
+        <Editor x:Name="SourceEditor"
+                Placeholder="Enter Mermaid source..."
+                TextChanged="OnSourceChanged"
+                FontFamily="Courier New"
+                FontSize="13"
+                Grid.Row="0"
+                Margin="8" />
+
+        <!-- Preview -->
+        <maui:MermaidSKView x:Name="Preview"
+                            EnablePanZoom="True"
+                            Grid.Row="1" />
+
+        <!-- Error label -->
+        <Label x:Name="ErrorLabel"
+               TextColor="Red"
+               IsVisible="False"
+               Grid.Row="2"
+               Margin="8,0" />
+    </Grid>
+
+</ContentPage>

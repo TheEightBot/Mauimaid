@@ -1,0 +1,24 @@
+@page "/themes"
+@rendermode InteractiveServer
+
+<PageTitle>Theme Demo — MermaidNet</PageTitle>
+
+<h1>Theme Demo</h1>
+<p>The same diagram rendered with each of the five built-in themes.</p>
+
+<div class="themes-grid">
+    @foreach (var theme in Enum.GetValues<MermaidTheme>())
+    {
+        <div class="theme-card">
+            <h3>@theme</h3>
+            <div class="theme-preview">
+                <MermaidView Source="@SampleSource" Width="320" Height="220" Theme="@theme" />
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const string SampleSource =
+        "flowchart LR\n    A[Alpha] --> B((Beta))\n    B --> C{Gamma?}\n    C -- Yes --> D[Delta]\n    C -- No  --> E[Epsilon]";
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>MermaidNet.Sample.Blazor</RootNamespace>
+    <AssemblyName>MermaidNet.Sample.Blazor</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MermaidNet.Rendering.Blazor\MermaidNet.Rendering.Blazor.csproj" />
+  </ItemGroup>
+
+</Project>

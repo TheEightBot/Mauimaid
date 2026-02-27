@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:MermaidNet.Sample.Maui"
+       x:Class="MermaidNet.Sample.Maui.AppShell"
+       Title="MermaidNet">
+
+    <TabBar>
+        <Tab Title="Gallery" Icon="gallery.svg">
+            <ShellContent ContentTemplate="{DataTemplate local:GalleryPage}" />
+        </Tab>
+        <Tab Title="Editor" Icon="editor.svg">
+            <ShellContent ContentTemplate="{DataTemplate local:LiveEditorPage}" />
+        </Tab>
+        <Tab Title="Themes" Icon="themes.svg">
+            <ShellContent ContentTemplate="{DataTemplate local:ThemeDemoPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

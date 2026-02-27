@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Gallery — MermaidNet</PageTitle>
+
+<h1>Diagram Gallery</h1>
+<p>All supported Mermaid diagram types rendered natively.</p>
+
+<div class="gallery-grid">
+    @foreach (var item in SampleData)
+    {
+        <div class="gallery-card">
+            <h3>@item.Label</h3>
+            <div class="preview-wrapper">
+                <MermaidView Source="@item.Source" Width="280" Height="180" Theme="@MermaidTheme.Default" />
+            </div>
+            <a href="/diagram/@item.Type">View full →</a>
+        </div>
+    }
+</div>
+
+@code {
+    private static readonly (DiagramType Type, string Label, string Source)[] SampleData =
+        MermaidNet.Sample.Blazor.Data.SampleDiagrams.All;
+}
