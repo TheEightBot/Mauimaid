@@ -10,5 +10,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj" />
+    <Project Path="tests/MermaidNet.Rendering.Blazor.Tests/MermaidNet.Rendering.Blazor.Tests.csproj" />
   </Folder>
 </Solution>

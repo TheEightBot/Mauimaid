@@ -36,7 +36,10 @@ internal static class LayerAssignment
                     stack.Push((succ, false));
         }
 
-        // Assign layers in topological order
+        // DFS post-order is reverse topological; reverse to get sources-first order
+        order.Reverse();
+
+        // Assign layers in topological order (sources first)
         foreach (var id in order)
         {
             int maxPred = -1;
