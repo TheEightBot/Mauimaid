@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>MermaidNet.Rendering.Blazor</RootNamespace>
+    <AssemblyName>MermaidNet.Rendering.Blazor</AssemblyName>
+    <PackageId>MermaidNet.Rendering.Blazor</PackageId>
+    <Description>Blazor rendering library for MermaidNet — renders Mermaid diagrams as inline SVG without JS interop.</Description>
+    <AddRazorSupportForMvc>false</AddRazorSupportForMvc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MermaidNet.Core\MermaidNet.Core.csproj" />
+  </ItemGroup>
+
+</Project>

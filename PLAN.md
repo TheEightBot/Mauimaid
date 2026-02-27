@@ -587,16 +587,16 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 > **Goal:** Implement `MermaidNet.Rendering.Blazor` — an RCL that renders diagrams as inline SVG without requiring JS interop.
 
 ### 8.1 Project Setup
-- [ ] Create `MermaidNet.Rendering.Blazor.csproj` using `Microsoft.NET.Sdk.Razor`:
+- [x] Create `MermaidNet.Rendering.Blazor.csproj` using `Microsoft.NET.Sdk.Razor`:
   - `<TargetFrameworks>net8.0</TargetFrameworks>`
   - `<PackageId>MermaidNet.Rendering.Blazor</PackageId>`
-- [ ] Add `Microsoft.AspNetCore.Components.Web` package reference
-- [ ] Add project reference to `MermaidNet.Core`
-- [ ] Create `_Imports.razor` with namespace imports
-- [ ] Add to solution
+- [x] Add `Microsoft.AspNetCore.Components.Web` package reference
+- [x] Add project reference to `MermaidNet.Core`
+- [x] Create `_Imports.razor` with namespace imports
+- [x] Add to solution
 
 ### 8.2 SVG Render Context (`MermaidNet.Rendering.Blazor/`)
-- [ ] `SvgRenderContext.cs` — implements `IRenderContext` building SVG markup:
+- [x] `SvgRenderContext.cs` — implements `IRenderContext` building SVG markup:
   - Internal `StringBuilder` for SVG element accumulation
   - State stack for `PushTransform`/`PopTransform` → `<g transform="translate/scale/rotate">` groups
   - Clip stack → `<clipPath>` + `<g clip-path="url(#...)">` groups
@@ -611,12 +611,12 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `MeasureText` — approximation using font-size heuristics (or embed measurement via JS interop as optional enhancement)
   - `DrawArrow` → composed `<line>` + `<polygon>` for arrowhead
   - `ToSvgString()` → wraps accumulated elements in `<svg>` root with `viewBox` + `xmlns`
-- [ ] `SvgStyleBuilder.cs` — converts `StrokeStyle`/`FillStyle`/`TextStyle` to CSS `style=""` attribute strings
-- [ ] `SvgIdGenerator.cs` — generates unique IDs for `<defs>`, `<clipPath>`, `<marker>` elements
-- [ ] `SvgDefs.cs` — generates `<defs>` section: arrowhead `<marker>` elements for all arrow types, gradient defs
+- [x] `SvgStyleBuilder.cs` — converts `StrokeStyle`/`FillStyle`/`TextStyle` to CSS `style=""` attribute strings
+- [x] `SvgIdGenerator.cs` — generates unique IDs for `<defs>`, `<clipPath>`, `<marker>` elements
+- [x] `SvgDefs.cs` — generates `<defs>` section: arrowhead `<marker>` elements for all arrow types, gradient defs
 
 ### 8.3 Blazor Component (`MermaidNet.Rendering.Blazor/`)
-- [ ] `MermaidDiagram.razor` — primary component:
+- [x] `MermaidDiagram.razor` — primary component:
   - `[Parameter] string? Source` — raw Mermaid text
   - `[Parameter] string Width = "100%"` — CSS width
   - `[Parameter] string Height = "auto"` — CSS height
@@ -626,29 +626,29 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - Renders to SVG via `SvgRenderContext` in `OnParametersSet`
   - Wraps SVG in `<div>` container with scoped CSS
   - Error boundary: shows `ParseError` info when parse fails
-- [ ] `MermaidDiagram.razor.css` — scoped CSS: container sizing, SVG responsive behavior, error state styling
-- [ ] `MermaidErrorDisplay.razor` — component for showing parse errors with line/column info
+- [x] `MermaidDiagram.razor.css` — scoped CSS: container sizing, SVG responsive behavior, error state styling
+- [x] `MermaidErrorDisplay.razor` — component for showing parse errors with line/column info
 
 ### 8.4 Optional JS Interop for Enhanced Blazor Features
-- [ ] `wwwroot/js/mermaidnet.js` — ES module:
+- [x] `wwwroot/js/mermaidnet.js` — ES module:
   - `initPanZoom(svgElement)` — adds pan/zoom behavior using pointer events
   - `measureText(text, fontFamily, fontSize)` — returns `{width, height}` for accurate text measurement
   - `addClickHandlers(svgElement, dotNetRef)` — wires SVG element clicks back to .NET
-- [ ] `MermaidJsInterop.cs` — `IJSRuntime` wrapper:
+- [x] `MermaidJsInterop.cs` — `IJSRuntime` wrapper:
   - `ValueTask InitPanZoomAsync(ElementReference svgRef)`
   - `ValueTask<MermaidSize> MeasureTextAsync(string text, TextStyle style)`
   - `ValueTask AddClickHandlersAsync(ElementReference svgRef)`
   - Implements `IAsyncDisposable`
 
 ### 8.5 Service Registration
-- [ ] `ServiceCollectionExtensions.cs` — `AddMermaidNet(this IServiceCollection services)`:
+- [x] `ServiceCollectionExtensions.cs` — `AddMermaidNet(this IServiceCollection services)`:
   - Registers `MermaidJsInterop` as scoped
   - Can be expanded for DI-driven theming
 
 ### 8.6 Phase 8 Commit
-- [ ] Library builds; `MermaidDiagram` component renders SVG for all diagram types
-- [ ] Works on both Blazor Server and Blazor WASM
-- [ ] **Git commit:** `feat(blazor): SVG rendering library with MermaidDiagram Razor component`
+- [x] Library builds; `MermaidDiagram` component renders SVG for all diagram types
+- [x] Works on both Blazor Server and Blazor WASM
+- [x] **Git commit:** `feat(blazor): SVG rendering library with MermaidDiagram Razor component`
 
 ---
 

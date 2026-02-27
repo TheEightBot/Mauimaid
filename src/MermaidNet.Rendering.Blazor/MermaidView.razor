@@ -1,0 +1,87 @@
+@using MermaidNet.Core.Common
+@using MermaidNet.Core.Models
+@using MermaidNet.Core.Parsing
+@using MermaidNet.Core.Rendering
+@using MermaidNet.Core.Rendering.Renderers
+
+@if (_svgMarkup is not null)
+{
+    <div class="mermaid-view @CssClass" style="@ContainerStyle">
+        @((MarkupString)_svgMarkup)
+    </div>
+}
+else if (_parseError is not null)
+{
+    <div class="mermaid-view mermaid-error @CssClass">
+        <span>⚠ @_parseError</span>
+    </div>
+}
+
+@code {
+    private string? _svgMarkup;
+    private string? _parseError;
+    private string? _lastSource;
+
+    /// <summary>The raw Mermaid diagram source text to render.</summary>
+    [Parameter] public string? Source { get; set; }
+
+    /// <summary>The Mermaid theme to apply.</summary>
+    [Parameter] public MermaidTheme Theme { get; set; } = MermaidTheme.Default;
+
+    /// <summary>Width of the rendered SVG in pixels (default 800).</summary>
+    [Parameter] public float Width { get; set; } = 800f;
+
+    /// <summary>Height of the rendered SVG in pixels (default 600).</summary>
+    [Parameter] public float Height { get; set; } = 600f;
+
+    /// <summary>Optional additional CSS class applied to the container div.</summary>
+    [Parameter] public string? CssClass { get; set; }
+
+    private string ContainerStyle =>
+        $"width:{Width}px;height:{Height}px;overflow:hidden;";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Source == _lastSource) return;
+        _lastSource = Source;
+        await RenderDiagramAsync();
+    }
+
+    private async Task RenderDiagramAsync()
+    {
+        _svgMarkup  = null;
+        _parseError = null;
+
+        if (string.IsNullOrWhiteSpace(Source)) return;
+
+        DiagramModel model;
+        try
+        {
+            model = MermaidParser.Parse(Source);
+        }
+        catch (Exception ex)
+        {
+            _parseError = ex.Message;
+            return;
+        }
+
+        var renderer = RendererFactory.GetRenderer(model.Type);
+        if (renderer is null)
+        {
+            _parseError = $"No renderer registered for diagram type '{model.Type}'.";
+            return;
+        }
+
+        var ctx = new SvgRenderContext(Width, Height);
+        var opts = new RenderOptions
+        {
+            Theme      = Theme,
+            Background = MermaidColor.Transparent,
+            Width      = Width,
+            Height     = Height,
+        };
+
+        await renderer.RenderAsync(model, ctx, opts);
+        _svgMarkup = ctx.ToSvgString();
+    }
+}
