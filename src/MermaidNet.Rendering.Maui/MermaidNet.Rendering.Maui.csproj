@@ -7,13 +7,20 @@
     <RootNamespace>MermaidNet.Rendering.Maui</RootNamespace>
     <AssemblyName>MermaidNet.Rendering.Maui</AssemblyName>
     <PackageId>MermaidNet.Rendering.Maui</PackageId>
-    <Description>MAUI rendering library for MermaidNet — renders Mermaid diagrams natively via SkiaSharp.</Description>
+    <Description>MAUI rendering library for MermaidNet — renders Mermaid diagrams natively via SkiaSharp. Drop in a MermaidSKView control and bind your diagram source; no JavaScript or WebView needed.</Description>
+    <PackageTags>mermaid;diagram;maui;skiasharp;flowchart;sequence;dotnet;mobile</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
     <!-- Suppress EOL warning for net8 dependencies in the Core project -->
     <NoWarn>NETSDK1202</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="SkiaSharp" />

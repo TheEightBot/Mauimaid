@@ -1,13 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <PackageId>MermaidNet.Core</PackageId>
-    <Description>Platform-agnostic Mermaid DSL parser, layout engine, and rendering contracts for .NET</Description>
-    <PackageTags>mermaid;diagram;flowchart;sequence;parser;layout;skiasharp;blazor</PackageTags>
+    <Description>Platform-agnostic Mermaid DSL parser, layout engine, and rendering contracts for .NET. Supports 23+ diagram types including Flowchart, Sequence, Class, ER, GitGraph, Gantt, and more — no JavaScript required.</Description>
+    <PackageTags>mermaid;diagram;flowchart;sequence;classdiagram;erd;gantt;parser;layout;rendering;dotnet</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <AssemblyName>MermaidNet.Core</AssemblyName>
     <RootNamespace>MermaidNet.Core</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Pidgin" />

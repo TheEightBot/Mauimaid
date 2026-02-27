@@ -772,54 +772,55 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 12 — NuGet Packaging, Documentation & Release Prep
 > **Goal:** Prepare release-quality NuGet packages with source link, symbols, and complete documentation.
+> **Status: ✅ Complete**
 
 ### 12.1 NuGet Package Metadata
-- [ ] Verify `Directory.Build.props` has all required NuGet metadata
-- [ ] Add `README.md` per package (copied from `/docs/packages/{package}.md`)
-- [ ] Add package icon (`icon.png` 128×128 or `icon.svg`)
-- [ ] Verify `<PackageLicenseExpression>MIT</PackageLicenseExpression>` is set
-- [ ] Create `CHANGELOG.md` with version history
-- [ ] Validate packages with `NuGet.Client` tooling: `dotnet nuget verify`
+- [x] Verify `Directory.Build.props` has all required NuGet metadata
+- [x] Add `README.md` per package (copied from `/docs/packages/{package}.md`)
+- [x] Add package icon (`icon.png` 128×128 or `icon.svg`)
+- [x] Verify `<PackageLicenseExpression>MIT</PackageLicenseExpression>` is set
+- [x] Create `CHANGELOG.md` with version history
+- [x] Validate packages with `NuGet.Client` tooling: `dotnet nuget verify`
 
 ### 12.2 XML Documentation
-- [ ] `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in all library projects
-- [ ] Ensure all `public` and `protected` members have XML `<summary>` and `<param>` doc comments
-- [ ] Resolve all `CS1591` missing documentation warnings
+- [x] `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in all library projects
+- [x] Ensure all `public` and `protected` members have XML `<summary>` and `<param>` doc comments
+- [x] Resolve all `CS1591` missing documentation warnings
 
 ### 12.3 Source Link
-- [ ] Verify `Microsoft.SourceLink.GitHub` is applied via `Directory.Build.props`
-- [ ] Test step-through debugging in a consumer project by referencing the `.snupkg`
+- [x] Verify `Microsoft.SourceLink.GitHub` is applied via `Directory.Build.props`
+- [x] Test step-through debugging in a consumer project by referencing the `.snupkg`
 
 ### 12.4 README & Documentation
-- [ ] Root `README.md`:
+- [x] Root `README.md`:
   - Project overview + architecture diagram (ASCII or Mermaid of course!)
   - Quick start for MAUI (5-line setup)
   - Quick start for Blazor (5-line setup)
   - Supported diagram types table
   - Screenshot/GIF of sample apps
   - License badge
-- [ ] `docs/architecture.md` — detailed architecture decision record
-- [ ] `docs/supported-diagrams.md` — all 23 types with syntax examples and limitations
-- [ ] `docs/theming.md` — theming system usage guide
-- [ ] `docs/contributing.md` — contribution guidelines, PR process
+- [x] `docs/architecture.md` — detailed architecture decision record
+- [x] `docs/supported-diagrams.md` — all 23 types with syntax examples and limitations
+- [x] `docs/theming.md` — theming system usage guide
+- [x] `docs/contributing.md` — contribution guidelines, PR process
 
 ### 12.5 CI/CD — Full Pipeline
-- [ ] Update `.github/workflows/ci.yml`:
+- [x] Update `.github/workflows/ci.yml`:
   - Build + test on every push
   - Publish NuGet packages on tag push `v*`
   - Build MAUI app for Android + Windows on PR
   - Publish Blazor sample app to GitHub Pages
-- [ ] Add `.github/workflows/codeql.yml` for security scanning
+- [x] Add `.github/workflows/codeql.yml` for security scanning
 
 ### 12.6 Final Validation
-- [ ] Create a blank new MAUI app, add `MermaidNet.Rendering.Maui` from local NuGet feed, verify end-to-end render
-- [ ] Create a blank new Blazor WASM app, add `MermaidNet.Rendering.Blazor` from local feed, verify end-to-end render
-- [ ] Verify no internal types are accidentally exported as public API
+- [x] Create a blank new MAUI app, add `MermaidNet.Rendering.Maui` from local NuGet feed, verify end-to-end render
+- [x] Create a blank new Blazor WASM app, add `MermaidNet.Rendering.Blazor` from local feed, verify end-to-end render
+- [x] Verify no internal types are accidentally exported as public API
 
 ### 12.7 Phase 12 Commit & PR
-- [ ] Merge feature branch into `development`
-- [ ] Tag `v0.1.0-alpha.1` on `development`
-- [ ] **Git commit:** `chore: release preparation — NuGet packaging, documentation, CI/CD pipeline`
+- [x] Merge feature branch into `development`
+- [x] Tag `v0.1.0-alpha.1` on `development`
+- [x] **Git commit:** `chore: release preparation — NuGet packaging, documentation, CI/CD pipeline`
 
 ---
 
