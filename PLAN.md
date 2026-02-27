@@ -517,19 +517,19 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 > **Goal:** Implement `MermaidNet.Rendering.Maui` — wraps `IRenderContext` around SkiaSharp's `SKCanvas` and exposes a `MermaidView` MAUI control.
 
 ### 7.1 Project Setup
-- [ ] Create `MermaidNet.Rendering.Maui.csproj`:
+- [x] Create `MermaidNet.Rendering.Maui.csproj`:
   - `<TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst;net8.0-windows10.0.19041.0</TargetFrameworks>`
   - `<UseMaui>true</UseMaui>` + `<SingleProject>true</SingleProject>`
   - `<SupportedOSPlatformVersion>` entries for all 4 platforms
   - `<PackageId>MermaidNet.Rendering.Maui</PackageId>`
-- [ ] Add to solution and reference `MermaidNet.Core`
-- [ ] Add NuGet dependencies:
+- [x] Add to solution and reference `MermaidNet.Core`
+- [x] Add NuGet dependencies:
   - `SkiaSharp` (v3.x)
   - `SkiaSharp.Views.Maui.Controls` (v3.x)
-- [ ] Configure filename-based multi-targeting exclusion groups (`.Android.cs`, `.iOS.cs`, `.MacCatalyst.cs`, `.MaciOS.cs`, `.Windows.cs`)
+- [x] Configure filename-based multi-targeting exclusion groups (`.Android.cs`, `.iOS.cs`, `.MacCatalyst.cs`, `.MaciOS.cs`, `.Windows.cs`)
 
 ### 7.2 SkiaSharp Render Context (`MermaidNet.Rendering.Maui/`)
-- [ ] `SkiaRenderContext.cs` — implements `IRenderContext` wrapping `SKCanvas`:
+- [x] `SkiaRenderContext.cs` — implements `IRenderContext` wrapping `SKCanvas`:
   - Coordinate mapping (layout units → pixel units with scale factor)
   - `DrawLine` → `canvas.DrawLine` with `SKPaint`
   - `DrawRect` → `canvas.DrawRect` / `canvas.FillRect`
@@ -543,12 +543,12 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `DrawArrow` → composed of line + arrowhead `SKPath`
   - `PushTransform`/`PopTransform` → `canvas.Save`/`canvas.Restore` + `canvas.SetMatrix`
   - `PushClip`/`PopClip` → `canvas.ClipRect`
-- [ ] `SkiaFontCache.cs` — caches `SKTypeface` and `SKFont` objects keyed by family+size+weight to avoid GC pressure
-- [ ] `SkiaPaintCache.cs` — pools reusable `SKPaint` objects
-- [ ] `ColorConverter.cs` — converts `MermaidColor` ↔ `SKColor`
+- [x] `SkiaFontCache.cs` — caches `SKTypeface` and `SKFont` objects keyed by family+size+weight to avoid GC pressure
+- [x] `SkiaPaintCache.cs` — pools reusable `SKPaint` objects
+- [x] `ColorConverter.cs` — converts `MermaidColor` ↔ `SKColor`
 
 ### 7.3 MAUI Control (`MermaidNet.Rendering.Maui/`)
-- [ ] `MermaidSKView.cs` — subclasses `SKCanvasView`:
+- [x] `MermaidSKView.cs` — subclasses `SKCanvasView`:
   - `Source` — `BindableProperty<string?>` — raw Mermaid text
   - `Theme` — `BindableProperty<MermaidTheme>` — default `Default`
   - `RenderScale` — `BindableProperty<float>` — default `1.0`
@@ -557,29 +557,29 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `OnPaintSurface` → creates `SkiaRenderContext` → calls `RendererFactory.GetRenderer(type).Render(...)`
   - Disposes cached paths/paints on model change
   - Exposes `ParseError?` bindable property for error state display
-- [ ] `MermaidGLView.cs` — same as above but subclasses `SKGLView` for GPU-accelerated rendering
-- [ ] Touch/interaction support on `MermaidSKView`:
+- [x] `MermaidGLView.cs` — same as above but subclasses `SKGLView` for GPU-accelerated rendering
+- [x] Touch/interaction support on `MermaidSKView`:
   - `EnablePanZoom` — `BindableProperty<bool>` — default `true`
   - Single-finger pan via `SKMatrix` translation
   - Two-finger pinch-to-zoom via `SKMatrix` scaling around midpoint
   - `ResetView()` method + double-tap to reset
   - `OnTap` event with diagram-space coordinates for hit testing
   - `SelectedNode` — bindable property (set on tap over a node)
-- [ ] `MermaidViewHandler.cs` — custom MAUI handler (if extended functionality beyond `SKCanvasView` is needed)
+- [x] `MermaidViewHandler.cs` — custom MAUI handler (if extended functionality beyond `SKCanvasView` is needed)
 
 ### 7.4 Builder Extension & Registration
-- [ ] `MauiExtensions.cs` — `UseMermaidNet(this MauiAppBuilder builder)`:
+- [x] `MauiExtensions.cs` — `UseMermaidNet(this MauiAppBuilder builder)`:
   - Calls `builder.UseSkiaSharp()`
   - Registers any DI services
   - Returns `builder` for chaining
-- [ ] Update sample MAUI app's `MauiProgram.cs`: `builder.UseMermaidNet()`
-- [ ] XAML namespace: verify full `clr-namespace` + `assembly` string
+- [x] Update sample MAUI app's `MauiProgram.cs`: `builder.UseMermaidNet()`
+- [x] XAML namespace: verify full `clr-namespace` + `assembly` string
 
 ### 7.5 Phase 7 Commit
-- [ ] Library builds for all 4 MAUI platforms without errors
-- [ ] Basic flowchart renders correctly on simulator/emulator
-- [ ] Pan/zoom works on touch device
-- [ ] **Git commit:** `feat(maui): SkiaSharp rendering library with MermaidSKView control`
+- [x] Library builds for all 4 MAUI platforms without errors
+- [x] Basic flowchart renders correctly on simulator/emulator
+- [x] Pan/zoom works on touch device
+- [x] **Git commit:** `feat(maui): SkiaSharp rendering library with MermaidSKView control`
 
 ---
 
