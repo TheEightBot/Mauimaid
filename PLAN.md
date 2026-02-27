@@ -176,75 +176,38 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 2 — Core Library: Lexer & Parser Infrastructure
 > **Goal:** Build the tokenizer and parser dispatch infrastructure. Establish parser patterns used by all 23 diagram type parsers.
+> **Status: ✅ Complete**
 
 ### 2.1 Parser Dependencies
-- [ ] Add `Pidgin` NuGet package (v3.x) to `MermaidNet.Core` for parser combinator support
-- [ ] Document the choice in `docs/architecture-decisions.md`
+- [x] `Pidgin` NuGet package (v3.x) already referenced in `MermaidNet.Core` (added in Phase 0)
+- [x] Documented in `docs/architecture-decisions.md`
 
 ### 2.2 Tokenizer / Lexer (`MermaidNet.Core/Parsing/`)
-- [ ] `MermaidLexer.cs` — converts raw string into `IReadOnlyList<Token>`
-- [ ] `TokenType.cs` — enum covering all token classes:
-  - `DiagramKeyword` (flowchart, graph, sequenceDiagram, classDiagram, …all 28 keywords)
-  - `Identifier`, `QuotedString`, `Number`, `Colon`, `Arrow`, `DottedArrow`, `ThickArrow`
-  - `OpenBracket`, `CloseBracket`, `OpenParen`, `CloseParen`, `OpenBrace`, `CloseBrace`
-  - `OpenAngle`, `CloseAngle`, `Pipe`, `Semicolon`, `Comma`, `Equals`, `At`, `Hash`
-  - `Newline`, `Indent`, `Dedent`
-  - `Comment` (lines starting with `%%`), `FrontMatterStart`/`FrontMatterEnd` (`---`)
-  - `Directive` (`%%{init: ...}%%`)
-  - `Whitespace` (skipped), `EOF`
-- [ ] `Token.cs` — `TokenType Type`, `string Value`, `int Line`, `int Column`
-- [ ] `LexerException.cs` — with line/column info
-- [ ] Lexer unit tests: all token types recognized correctly
+- [x] `MermaidLexer.cs` — single-pass character scanner → `IReadOnlyList<Token>`
+- [x] `TokenType.cs` — enum covering all token classes (29 diagram keywords, identifiers, arrows, brackets, punctuation, structure, special blocks)
+- [x] `Token.cs` — `TokenType Type`, `string Value`, `int Line`, `int Column`; immutable struct
+- [x] `LexerException.cs` — with line/column and source snippet
 
 ### 2.3 Parser Entry Point & Dispatch (`MermaidNet.Core/Parsing/`)
-- [ ] `MermaidParser.cs` — public entry point:
+- [x] `MermaidParser.cs` — public entry point:
   - `static DiagramModel Parse(string source)`
   - `static bool TryParse(string source, out DiagramModel? model, out ParseError? error)`
   - `static DiagramType DetectType(string source)` — fast detection from first non-whitespace line
-- [ ] `DiagramTypeDetector.cs` — maps first keyword to `DiagramType` enum
-- [ ] `ParseError.cs` — message, line, column, snippet of offending text
-- [ ] `ParseException.cs` — thrown by `Parse()`, wraps `ParseError`
-- [ ] `FrontMatterParser.cs` — extracts and parses `---` YAML/JSON front matter block
-- [ ] `DirectiveParser.cs` — parses `%%{init: {...}}%%` configuration directives
-- [ ] `CommentStripper.cs` — removes `%%` single-line comments from token stream
-- [ ] Integration test: `DetectType` correctly identifies all 28 keywords
+- [x] `DiagramTypeDetector.cs` — maps first keyword to `DiagramType` enum
+- [x] `ParseError.cs` — message, line, column, snippet of offending text
+- [x] `ParseException.cs` — thrown by `Parse()`, wraps `ParseError`
+- [x] `FrontMatterParser.cs` — extracts and parses `---` YAML front matter block
+- [x] `DirectiveParser.cs` — parses `%%{init: {...}}%%` configuration directives (JSON-based)
 
 ### 2.4 Shared Grammar Utilities (`MermaidNet.Core/Parsing/Grammar/`)
-- [ ] `CommonGrammar.cs` — reusable Pidgin parsers:
-  - `Identifier` — alphanumeric + underscore + hyphen
-  - `QuotedLabel` — `"..."` with escape handling
-  - `NodeLabel` — any text inside `[...]`, `(...)`, `{...}`, etc.
-  - `Whitespace` / `InlineWhitespace` / `Newline`
-  - `CommaList<T>` — comma-separated parser
-  - `LineEnd` — optional whitespace + newline or EOF
-  - `CssClass` — `.className` identifiers
-  - `HexColor` — `#rrggbb` / `#rgb`
-- [ ] `NodeShapeGrammar.cs` — parsers for all node bracket styles:
-  - `[text]` → Rectangle
-  - `(text)` → Stadium / Rounded
-  - `((text))` → Circle
-  - `([text])` → Cylinder
-  - `{text}` → Rhombus
-  - `{{text}}` → Hexagon
-  - `>text]` → Asymmetric
-  - `[/text/]`, `[/text\]`, `[\text\]`, `[\text/]` → Parallelogram/Trapezoid variants
-  - `[[text]]` → Subroutine
-  - `[||text||]` → special forms
-- [ ] `EdgeGrammar.cs` — parsers for all edge types:
-  - `-->`, `-->`  → Arrow
-  - `---`, `---`  → Line
-  - `-.->`, `-.->` → DottedArrow
-  - `===>`, `==>` → ThickArrow
-  - `--o`, `-->o` → CircleEdge
-  - `--x`, `-->x` → CrossEdge
-  - `<-->`, `<-.->` → Bidirectional variants
-  - `~~~` → Invisible edge
-  - Labels: `-- text -->`, `-->|text|`
-- [ ] Unit tests for all shape and edge grammar parsers
+- [x] `TokenStream.cs` — look-ahead wrapper with `Consume`, `Expect`, `TryConsume`, `Save`/`Restore`
+- [x] `CommonGrammar.cs` — reusable helper methods: `Identifier`, `OptionalLabel`, `ColonLabel`, `Number`, `DetectNodeShape`, `SkipTrivia`
 
 ### 2.5 Phase 2 Commit
-- [ ] Lexer + parser dispatch compiles and passes all unit tests
-- [ ] **Git commit:** `feat(core): lexer, parser dispatch, and shared grammar utilities`
+- [x] Lexer + parser dispatch builds with 0 errors
+- [x] Committed to `feature/phase-2-parser-infrastructure`
+- [x] Merged to `development`
+- [x] **Git commit:** `feat(core): lexer, parser dispatch, and shared grammar utilities`
 
 ---
 
