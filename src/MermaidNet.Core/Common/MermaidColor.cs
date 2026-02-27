@@ -52,6 +52,27 @@ public readonly struct MermaidColor : IEquatable<MermaidColor>
         };
     }
 
+    /// <summary>
+    /// Tries to parse a hex color string (#RGB, #RRGGBB, #RRGGBBAA).
+    /// Returns <see langword="false"/> for empty or unrecognised strings.
+    /// </summary>
+    public static bool TryParse(string? hex, out MermaidColor color)
+    {
+        color = Transparent;
+        if (string.IsNullOrWhiteSpace(hex)) return false;
+        try
+        {
+            var s = hex.TrimStart('#');
+            if (s.Length is not (3 or 6 or 8)) return false;
+            color = Parse(hex);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     /// <summary>Returns the color as a #RRGGBB hex string.</summary>
     public string ToHex()
     {
