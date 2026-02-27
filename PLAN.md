@@ -213,9 +213,10 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 
 ## Phase 3 — Core Library: All 23 Diagram Parsers
 > **Goal:** Implement a complete, tested parser for every supported Mermaid diagram type. Each parser converts tokens into its corresponding `DiagramModel` subtype.
+> **Status: ✅ Complete**
 
 ### 3.1 Tier 1 — High-Priority Stable Diagrams
-- [ ] **`FlowchartParser.cs`**
+- [x] **`FlowchartParser.cs`**
   - `flowchart`/`graph` + direction (TD, LR, BT, RL, TB)
   - Nodes with all shape variants
   - All edge types and optional labels
@@ -224,7 +225,7 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `click` event declarations
   - `linkStyle` declarations
   - Nested subgraphs
-- [ ] **`SequenceDiagramParser.cs`**
+- [x] **`SequenceDiagramParser.cs`**
   - `participant`/`actor` declarations (with aliases, shapes)
   - `create`/`destroy` participant directives
   - Message types: `->`, `-->`, `->>`, `-->>`, `-x`, `--x`, `-)`
@@ -234,7 +235,7 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `note left of`, `note right of`, `note over`
   - `autonumber`, `title`, `box` groupings
   - `rect` color blocks
-- [ ] **`ClassDiagramParser.cs`**
+- [x] **`ClassDiagramParser.cs`**
   - Class declarations with members and methods
   - Relationship types: `<|--` (inheritance), `*--` (composition), `o--` (aggregation), `-->`, `--`, `..>`, `..|>`, `-->`
   - Cardinality labels
@@ -243,7 +244,7 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `<<interface>>`, `<<abstract>>`, `<<enumeration>>` annotations
   - `classDef` styling
   - Direction declaration
-- [ ] **`StateDiagramParser.cs`** (handles both `stateDiagram` and `stateDiagram-v2`)
+- [x] **`StateDiagramParser.cs`** (handles both `stateDiagram` and `stateDiagram-v2`)
   - `[*]` start/end states
   - Simple transitions `A --> B : label`
   - Composite states (nested `state X { ... }`)
@@ -253,39 +254,39 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - Notes
   - `classDef` styling + `class` assignments
   - Direction declaration
-- [ ] **`ErDiagramParser.cs`**
+- [x] **`ErDiagramParser.cs`**
   - Entity declarations with attributes (type, name, key markers)
   - Relationship lines with cardinality:
     - `||`, `|{`, `}|`, `}{`, `|o`, `o|`, `o{`, `}o`
   - Relationship verb labels (quoted or unquoted)
 
 ### 3.2 Tier 2 — Remaining Stable Diagrams
-- [ ] **`UserJourneyParser.cs`**
+- [x] **`UserJourneyParser.cs`** (`JourneyParser.cs`)
   - `title` declaration
   - `section` groupings
   - Tasks: `Task Name: score: Actor1, Actor2`
-- [ ] **`GanttParser.cs`**
+- [x] **`GanttParser.cs`**
   - `title`, `dateFormat`, `axisFormat`, `tickInterval`, `todayMarker`
   - `section` groupings
   - Task definitions: `label : type, after dep, startdate, enddate/duration`
   - Task states: `done`, `active`, `crit`, `milestone`
   - Exclusion dates
-- [ ] **`PieParser.cs`**
+- [x] **`PieParser.cs`**
   - `pie` / `pie showData`
   - Optional `title`
   - Slice entries: `"label" : value`
-- [ ] **`QuadrantChartParser.cs`**
+- [x] **`QuadrantChartParser.cs`** (`QuadrantParser.cs`)
   - `title`
   - `x-axis label1 --> label2`
   - `y-axis label1 --> label2`
   - `quadrant-1` through `quadrant-4` labels
   - Data points: `PointName : [x, y]`
-- [ ] **`RequirementDiagramParser.cs`**
+- [x] **`RequirementDiagramParser.cs`**
   - Requirement type keywords: `requirement`, `functionalRequirement`, `interfaceRequirement`, `performanceRequirement`, `physicalRequirement`, `designConstraint`
   - Requirement body: `id:`, `text:`, `risk:`, `verifyMethod:`
   - Element declarations: `element`, `actor`
   - Relationship types: `contains`, `copies`, `derives`, `extends`, `refines`, `traces`, `verifies`, `satisfies`
-- [ ] **`GitGraphParser.cs`**
+- [x] **`GitGraphParser.cs`**
   - `gitgraph` + optional `LR`/`TB` direction
   - `commit` with optional `id:`, `type:` (NORMAL/REVERSE/HIGHLIGHT), `tag:`
   - `branch` declaration
@@ -295,64 +296,64 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - `order:` on branches
 
 ### 3.3 Tier 3 — Newer & Beta Diagrams
-- [ ] **`C4DiagramParser.cs`** (handles all 5 C4 types)
+- [x] **`C4DiagramParser.cs`** (handles all 5 C4 types)
   - `Person`, `Person_Ext`, `System`, `System_Ext`, `SystemDb`, `SystemDb_Ext`, `SystemQueue`, `SystemQueue_Ext`
   - `Container`, `Container_Ext`, `ContainerDb`, `ContainerDb_Ext`, `ContainerQueue`, `ContainerQueue_Ext`
   - `Component`, `Component_Ext`, etc.
   - `Boundary` / `Enterprise_Boundary` / `System_Boundary` / `Container_Boundary`
   - `Rel`, `Rel_Back`, `Rel_Neighbor`, `BiRel`, etc.
   - `UpdateLayoutConfig`, `UpdateElementStyle`, `UpdateRelStyle`
-- [ ] **`MindmapParser.cs`**
+- [x] **`MindmapParser.cs`**
   - Indentation-based hierarchy
   - Root node detection
   - Shape annotations: `(root)`, `[box]`, `((circle))`, `{{hexagon}}`
   - Icon annotations: `::icon(fa fa-home)`
   - CSS class annotations: `:::className`
-- [ ] **`TimelineParser.cs`**
+- [x] **`TimelineParser.cs`**
   - `title`
   - `section` groupings
   - Time period lines: `Period : Event1 : Event2 : ...`
   - Multi-line event entries
-- [ ] **`ZenUmlParser.cs`**
+- [x] **`ZenUmlParser.cs`**
   - ZenUML syntax (distinct from sequenceDiagram)
   - Participant declarations
   - Message calls and returns
   - Groups and blocks
-- [ ] **`SankeyParser.cs`**
+- [x] **`SankeyParser.cs`**
   - CSV-format data: `source,target,value`
   - Multi-line data blocks
   - Config options
-- [ ] **`XyChartParser.cs`**
+- [x] **`XyChartParser.cs`**
   - `title`
   - `x-axis` declaration (categories list or range)
   - `y-axis` declaration (range)
   - `line [data...]` series
   - `bar [data...]` series
   - Combined line + bar in single diagram
-- [ ] **`BlockDiagramParser.cs`**
+- [x] **`BlockDiagramParser.cs`**
   - `block` keyword
   - Block/column declarations
   - Connection declarations
   - Width specifiers
   - Nested blocks
-- [ ] **`PacketDiagramParser.cs`**
+- [x] **`PacketParser.cs`**
   - Bit range fields: `0-7: "Label"`
   - Auto-increment bit tracking
-- [ ] **`KanbanParser.cs`**
+- [x] **`KanbanParser.cs`**
   - Column declarations with optional `@{ ... }` metadata
   - Task items with optional `@{ id, assigned, ticket, priority }`
-- [ ] **`ArchitectureDiagramParser.cs`**
+- [x] **`ArchitectureParser.cs`**
   - `architecture-beta` keyword
   - `service` declarations with icon and label
   - `group` / boundary declarations
   - `edge` declarations with labels and direction
   - `junction` nodes
-- [ ] **`RadarChartParser.cs`**
+- [x] **`RadarParser.cs`**
   - `radar-beta` keyword
   - Axes declarations
   - Series declarations with per-axis values
   - `config` block for min/max
-- [ ] **`TreemapParser.cs`**
+- [x] **`TreemapParser.cs`**
   - `treemap-beta` keyword
   - Indentation-based hierarchy
   - Leaf nodes with optional numeric value
@@ -366,10 +367,11 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - Unicode in labels
   - Mixed quotes and no-quotes
 - [ ] Snapshot tests: parse canonical Mermaid docs examples verbatim
+  *(deferred to Phase 11 — Testing & Quality)*
 
 ### 3.5 Phase 3 Commit
-- [ ] All parsers pass unit tests, no warnings
-- [ ] **Git commit:** `feat(core): complete parsers for all 23 Mermaid diagram types`
+- [x] All parsers wired into `MermaidParser.DispatchParse()`, build passes (0 errors)
+- [x] **Git commit:** `feat(core): all 23 diagram parsers`
 
 ---
 

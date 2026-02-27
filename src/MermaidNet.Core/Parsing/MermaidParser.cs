@@ -1,4 +1,6 @@
 using MermaidNet.Core.Models;
+using MermaidNet.Core.Parsing.Grammar;
+using MermaidNet.Core.Parsing.Parsers;
 
 namespace MermaidNet.Core.Parsing;
 
@@ -160,20 +162,77 @@ public static class MermaidParser
         return DiagramType.Unknown;
     }
 
+    // ── Parser registry ──────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Registry of all diagram-specific parsers, keyed by <see cref="DiagramType"/>.
+    /// C4 variants all map to a <see cref="C4DiagramParser"/> parameterised with the correct type.
+    /// StateDiagramV2 reuses <see cref="StateDiagramParser"/> (which sets <c>IsV2 = true</c>).
+    /// </summary>
+    private static readonly IReadOnlyDictionary<DiagramType, IDiagramParser> _parsers =
+        BuildRegistry();
+
+    private static Dictionary<DiagramType, IDiagramParser> BuildRegistry()
+    {
+        var list = new IDiagramParser[]
+        {
+            new FlowchartParser(),
+            new SequenceDiagramParser(),
+            new ClassDiagramParser(),
+            new StateDiagramParser(),                              // DiagramType.StateDiagram
+            new ErDiagramParser(),
+            new JourneyParser(),
+            new GanttParser(),
+            new PieParser(),
+            new QuadrantParser(),
+            new RequirementDiagramParser(),
+            new GitGraphParser(),
+            new C4DiagramParser(DiagramType.C4Context),
+            new C4DiagramParser(DiagramType.C4Container),
+            new C4DiagramParser(DiagramType.C4Component),
+            new C4DiagramParser(DiagramType.C4Dynamic),
+            new C4DiagramParser(DiagramType.C4Deployment),
+            new MindmapParser(),
+            new TimelineParser(),
+            new ZenUmlParser(),
+            new SankeyParser(),
+            new XyChartParser(),
+            new BlockDiagramParser(),
+            new PacketParser(),
+            new KanbanParser(),
+            new ArchitectureParser(),
+            new RadarParser(),
+            new TreemapParser(),
+        };
+
+        var dict = new Dictionary<DiagramType, IDiagramParser>(list.Length + 1);
+        foreach (var p in list)
+            dict[p.SupportedType] = p;
+
+        // StateDiagramV2 uses a dedicated parser instance that sets IsV2 = true
+        dict[DiagramType.StateDiagramV2] = new StateDiagramParser(isV2: true);
+
+        return dict;
+    }
+
     /// <summary>
     /// Routes to the correct diagram-specific parser.
-    /// Phase 3 will replace the stub <see cref="UnknownDiagram"/> returns with real parsers.
     /// </summary>
     private static DiagramModel DispatchParse(DiagramType type, IReadOnlyList<Token> tokens, string rawBody)
     {
-        // Diagram-specific parsers are registered in Phase 3.
-        // For now each returns a typed stub so the dispatch scaffolding is exercised.
+        if (_parsers.TryGetValue(type, out var parser))
+        {
+            var stream = new TokenStream(tokens);
+            return parser.Parse(stream);
+        }
+
+        // Fallback for any unregistered type (should not normally be reached).
         return new UnknownDiagram(type, rawBody);
     }
 
-    // ── Stub ─────────────────────────────────────────────────────────────────
+    // ── Fallback stub ────────────────────────────────────────────────────────
 
-    /// <summary>Temporary stub returned when a diagram-specific parser is not yet implemented.</summary>
+    /// <summary>Fallback model for diagram types with no registered parser.</summary>
     private sealed class UnknownDiagram : DiagramModel
     {
         private readonly DiagramType _type;
