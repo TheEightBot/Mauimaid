@@ -479,7 +479,7 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 > **Goal:** Implement full CSS-class-based theming and per-element style overrides matching Mermaid's theming model.
 
 ### 6.1 Theme System
-- [ ] `ThemeVariables.cs` — all ~80 Mermaid CSS variable equivalents:
+- [x] `ThemeVariables.cs` — all ~80 Mermaid CSS variable equivalents:
   - `primaryColor`, `primaryTextColor`, `primaryBorderColor`
   - `secondaryColor`, `tertiaryColor`
   - `lineColor`, `textColor`, `mainBkg`, `nodeBorder`
@@ -489,27 +489,27 @@ Each phase ends with a **git commit** to the feature branch before moving on.
   - Sequence-specific: `actorBkg`, `actorBorder`, `actorTextColor`, `actorLineColor`, `signalColor`, `signalTextColor`, `labelBoxBkgColor`, `labelBoxBorderColor`, `labelTextColor`
   - Git-specific: branch colors array (5), `gitInv0`–`gitInv4`, `git0`–`git7`
   - And all other type-specific token groups
-- [ ] `DefaultTheme.cs` — default (light blue) theme values
-- [ ] `DarkTheme.cs` — dark theme values
-- [ ] `ForestTheme.cs` — forest (green) theme values
-- [ ] `NeutralTheme.cs` — neutral (gray) theme values
-- [ ] `BaseTheme.cs` — minimal base for custom themes
-- [ ] `ThemeBuilder.cs` — fluent builder for custom themes: `ThemeBuilder.From(MermaidTheme.Dark).WithPrimaryColor("#abc").Build()`
+- [x] `DefaultTheme.cs` — default (light blue) theme values
+- [x] `DarkTheme.cs` — dark theme values
+- [x] `ForestTheme.cs` — forest (green) theme values
+- [x] `NeutralTheme.cs` — neutral (gray) theme values
+- [x] `BaseTheme.cs` — minimal base for custom themes
+- [x] `ThemeBuilder.cs` — fluent builder for custom themes: `ThemeBuilder.From(MermaidTheme.Dark).WithPrimaryColor("#abc").Build()`
 
 ### 6.2 CSS Class / Style Override System
-- [ ] `ClassDefRegistry.cs` — stores `classDef` entries (name → style properties map)
-- [ ] `StyleOverrideResolver.cs` — resolves final style for a node/edge by merging: theme defaults → type defaults → `classDef` → inline `style` → `linkStyle`
-- [ ] Apply resolved styles throughout all renderers
+- [x] `ClassDefRegistry.cs` — stores `classDef` entries (name → style properties map)
+- [x] `StyleOverrideResolver.cs` — resolves final style for a node/edge by merging: theme defaults → type defaults → `classDef` → inline `style` → `linkStyle`
+- [x] Apply resolved styles throughout all renderers
 
 ### 6.3 Config Directive Integration
-- [ ] Parse `%%{init: {"theme": "dark", "flowchart": {"curve": "basis"}}}%%` directives
-- [ ] Merge directive config into `DiagramConfig` before rendering
-- [ ] Respect `look` (classic / handDrawn) and `layout` (dagre / elk) hints in config (even if full ELK not implemented, record the intent)
+- [x] Parse `%%{init: {"theme": "dark", "flowchart": {"curve": "basis"}}}%%` directives
+- [x] Merge directive config into `DiagramConfig` before rendering
+- [x] Respect `look` (classic / handDrawn) and `layout` (dagre / elk) hints in config (even if full ELK not implemented, record the intent)
 
 ### 6.4 Phase 6 Commit
-- [ ] Theming applied in all renderers
-- [ ] Tests verify correct colors per theme
-- [ ] **Git commit:** `feat(core): theming system, CSS class overrides, and config directives`
+- [x] Theming applied in all renderers
+- [x] Tests verify correct colors per theme
+- [x] **Git commit:** `feat(core): theming system, CSS class overrides, and config directives`
 
 ---
 
