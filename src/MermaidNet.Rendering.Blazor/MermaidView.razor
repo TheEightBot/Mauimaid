@@ -18,9 +18,10 @@ else if (_parseError is not null)
 }
 
 @code {
-    private string? _svgMarkup;
-    private string? _parseError;
-    private string? _lastSource;
+    private string?      _svgMarkup;
+    private string?      _parseError;
+    private string?      _lastSource;
+    private MermaidTheme _lastTheme;
 
     /// <summary>The raw Mermaid diagram source text to render.</summary>
     [Parameter] public string? Source { get; set; }
@@ -42,8 +43,10 @@ else if (_parseError is not null)
 
     protected override async Task OnParametersSetAsync()
     {
-        if (Source == _lastSource) return;
+        // Re-render whenever Source or Theme changes.
+        if (Source == _lastSource && Theme == _lastTheme) return;
         _lastSource = Source;
+        _lastTheme  = Theme;
         await RenderDiagramAsync();
     }
 
@@ -51,37 +54,57 @@ else if (_parseError is not null)
     {
         _svgMarkup  = null;
         _parseError = null;
+        StateHasChanged(); // Clear stale output immediately
 
         if (string.IsNullOrWhiteSpace(Source)) return;
 
-        DiagramModel model;
-        try
-        {
-            model = MermaidParser.Parse(Source);
-        }
-        catch (Exception ex)
-        {
-            _parseError = ex.Message;
-            return;
-        }
+        // Capture current parameter values — they are immutable value/reference
+        // types that are safe to read on a background thread.
+        var source = Source;
+        var theme  = Theme;
+        var width  = Width;
+        var height = Height;
 
-        var renderer = RendererFactory.GetRenderer(model.Type);
-        if (renderer is null)
-        {
-            _parseError = $"No renderer registered for diagram type '{model.Type}'.";
-            return;
-        }
+        string? svgMarkup  = null;
+        string? parseError = null;
 
-        var ctx = new SvgRenderContext(Width, Height);
-        var opts = new RenderOptions
+        // Offload CPU-intensive work (parse + layout + SVG build) to the
+        // thread-pool so we never block the Blazor SignalR sync context.
+        await Task.Run(async () =>
         {
-            Theme      = Theme,
-            Background = MermaidColor.Transparent,
-            Width      = Width,
-            Height     = Height,
-        };
+            DiagramModel model;
+            try
+            {
+                model = MermaidParser.Parse(source);
+            }
+            catch (Exception ex)
+            {
+                parseError = ex.Message;
+                return;
+            }
 
-        await renderer.RenderAsync(model, ctx, opts);
-        _svgMarkup = ctx.ToSvgString();
+            var renderer = RendererFactory.GetRenderer(model.Type);
+            if (renderer is null)
+            {
+                parseError = $"No renderer registered for diagram type '{model.Type}'.";
+                return;
+            }
+
+            var ctx  = new SvgRenderContext(width, height);
+            var opts = new RenderOptions
+            {
+                Theme      = theme,
+                Background = MermaidColor.Transparent,
+                Width      = width,
+                Height     = height,
+            };
+
+            await renderer.RenderAsync(model, ctx, opts);
+            svgMarkup = ctx.ToSvgString();
+        });
+
+        _svgMarkup  = svgMarkup;
+        _parseError = parseError;
+        StateHasChanged(); // Trigger re-render with the new SVG / error
     }
 }
