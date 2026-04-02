@@ -19,7 +19,7 @@ public sealed class PieRenderer : DiagramRendererBase
         MermaidColor.Parse("#20b2aa"), MermaidColor.Parse("#dc143c"),
     ];
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -78,5 +78,6 @@ public sealed class PieRenderer : DiagramRendererBase
         if (!string.IsNullOrEmpty(pd.Title))
             context.DrawText(pd.Title, new MermaidPoint(cx, 20f),
                 new TextStyle { Color = theme.TitleColor, FontSize = 16f });
+        return layout;
     }
 }

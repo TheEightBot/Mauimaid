@@ -14,7 +14,7 @@ public abstract class DiagramRendererBase : IDiagramRenderer
     public abstract DiagramType DiagramType { get; }
 
     /// <inheritdoc/>
-    public abstract ValueTask RenderAsync(
+    public abstract ValueTask<DiagramLayout> RenderAsync(
         DiagramModel       diagram,
         IRenderContext     context,
         RenderOptions      options,

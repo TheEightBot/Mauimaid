@@ -10,7 +10,7 @@ public sealed class StateDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.StateDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -49,5 +49,6 @@ public sealed class StateDiagramRenderer : DiagramRendererBase
                 DrawLabel(context, id, nodeLayout.Bounds, text);
             }
         }
+        return layout;
     }
 }

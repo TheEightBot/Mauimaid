@@ -10,7 +10,7 @@ public sealed class ErDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.ErDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -56,5 +56,6 @@ public sealed class ErDiagramRenderer : DiagramRendererBase
                 }
             }
         }
+        return layout;
     }
 }

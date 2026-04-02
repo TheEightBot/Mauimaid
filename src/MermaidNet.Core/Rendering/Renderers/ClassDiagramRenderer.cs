@@ -10,7 +10,7 @@ public sealed class ClassDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.ClassDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -42,5 +42,6 @@ public sealed class ClassDiagramRenderer : DiagramRendererBase
                 nodeLayout.Bounds.X, nodeLayout.Bounds.Y,
                 nodeLayout.Bounds.Width, headerH), text);
         }
+        return layout;
     }
 }

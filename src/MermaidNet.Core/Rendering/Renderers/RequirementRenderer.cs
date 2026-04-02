@@ -10,7 +10,7 @@ public sealed class RequirementRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.RequirementDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -33,5 +33,6 @@ public sealed class RequirementRenderer : DiagramRendererBase
             context.DrawRoundRect(nodeLayout.Bounds, 6f, 6f, fill, stroke);
             DrawLabel(context, id, nodeLayout.Bounds, text);
         }
+        return layout;
     }
 }
