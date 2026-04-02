@@ -23,4 +23,7 @@ internal sealed class ErDiagramLayoutEngine : SugiyamaLayoutEngine
         }
         return g;
     }
+
+    // For ER diagrams the entity Name IS the node ID and display label.
+    protected override string? GetNodeLabel(string nodeId) => nodeId;
 }

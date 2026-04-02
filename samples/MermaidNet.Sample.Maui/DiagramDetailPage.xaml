@@ -5,10 +5,29 @@
              x:Class="MermaidNet.Sample.Maui.DiagramDetailPage">
 
     <Grid RowDefinitions="*,Auto">
+
         <maui:MermaidSKView x:Name="DiagramView"
                             EnablePanZoom="True"
                             Grid.Row="0" />
-        <Button Text="Reset View" Clicked="OnResetView" Grid.Row="1" Margin="8" />
+
+        <!-- Bottom toolbar -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="6" Padding="8,4"
+                               HorizontalOptions="FillAndExpand">
+            <Label Text="Theme:" VerticalOptions="Center" />
+            <Picker x:Name="ThemePicker" WidthRequest="130"
+                    SelectedIndexChanged="OnThemePickerChanged">
+                <Picker.Items>
+                    <x:String>Default</x:String>
+                    <x:String>Dark</x:String>
+                    <x:String>Forest</x:String>
+                    <x:String>Neutral</x:String>
+                    <x:String>Base</x:String>
+                </Picker.Items>
+            </Picker>
+            <Button Text="Center"     Clicked="OnCenterView"  />
+            <Button Text="Reset View" Clicked="OnResetView"   />
+        </HorizontalStackLayout>
+
     </Grid>
 
 </ContentPage>

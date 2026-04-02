@@ -5,19 +5,36 @@
              x:Class="MermaidNet.Sample.Maui.ThemeDemoPage"
              Title="Theme Demo">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="8" Spacing="12">
-            <Label Text="Default Theme" FontAttributes="Bold" />
-            <maui:MermaidSKView x:Name="DefaultView"   HeightRequest="200" MermaidTheme="Default" />
-            <Label Text="Dark Theme" FontAttributes="Bold" />
-            <maui:MermaidSKView x:Name="DarkView"      HeightRequest="200" MermaidTheme="Dark" />
-            <Label Text="Forest Theme" FontAttributes="Bold" />
-            <maui:MermaidSKView x:Name="ForestView"    HeightRequest="200" MermaidTheme="Forest" />
-            <Label Text="Neutral Theme" FontAttributes="Bold" />
-            <maui:MermaidSKView x:Name="NeutralView"   HeightRequest="200" MermaidTheme="Neutral" />
-            <Label Text="Base Theme" FontAttributes="Bold" />
-            <maui:MermaidSKView x:Name="BaseView"      HeightRequest="200" MermaidTheme="Base" />
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Controls -->
+        <VerticalStackLayout Grid.Row="0" Padding="12,8" Spacing="6">
+
+            <Label Text="Theme" FontAttributes="Bold" />
+            <Picker x:Name="ThemePicker" SelectedIndexChanged="OnThemePickerChanged">
+                <Picker.Items>
+                    <x:String>Default</x:String>
+                    <x:String>Dark</x:String>
+                    <x:String>Forest</x:String>
+                    <x:String>Neutral</x:String>
+                    <x:String>Base</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Custom override" VerticalOptions="Center" />
+                <Switch x:Name="CustomSwitch" Toggled="OnCustomSwitchToggled" />
+                <Label x:Name="CustomHint" Text="(magenta / white / dark)" VerticalOptions="Center"
+                       TextColor="Gray" FontSize="12" />
+            </HorizontalStackLayout>
+
         </VerticalStackLayout>
-    </ScrollView>
+
+        <!-- Single live diagram view -->
+        <maui:MermaidSKView x:Name="DiagramView"
+                            EnablePanZoom="True"
+                            Grid.Row="1"
+                            Margin="8,0" />
+    </Grid>
 
 </ContentPage>

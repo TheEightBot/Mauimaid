@@ -10,15 +10,6 @@ public sealed class PieRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.PieChart;
 
-    // Palette for sectors
-    private static readonly MermaidColor[] SectorColors =
-    [
-        MermaidColor.Parse("#ffd700"), MermaidColor.Parse("#ff8c00"),
-        MermaidColor.Parse("#ff6347"), MermaidColor.Parse("#4682b4"),
-        MermaidColor.Parse("#32cd32"), MermaidColor.Parse("#ba55d3"),
-        MermaidColor.Parse("#20b2aa"), MermaidColor.Parse("#dc143c"),
-    ];
-
     public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
@@ -37,6 +28,7 @@ public sealed class PieRenderer : DiagramRendererBase
         double total = pd.Sections.Sum(s => s.Value);
         if (total <= 0) total = 1;
 
+        var sectorColors = theme.PieChartColors;
         double startAngle = -Math.PI / 2;
         var    textStyle  = new TextStyle { Color = MermaidColor.White, FontSize = 12f };
         var    stroke     = new StrokeStyle { Color = MermaidColor.White, Width = 1f };
@@ -50,7 +42,7 @@ public sealed class PieRenderer : DiagramRendererBase
             var fill = new FillStyle
             {
                 Kind  = FillKind.Solid,
-                Color = SectorColors[i % SectorColors.Length],
+                Color = sectorColors[i % sectorColors.Length],
             };
 
             // Draw sector as an approximated polygon

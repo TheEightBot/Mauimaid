@@ -12,18 +12,28 @@ internal sealed class C4LayoutEngine : SugiyamaLayoutEngine
         DiagramType.C4Component, DiagramType.C4Dynamic, DiagramType.C4Deployment,
     ];
 
+    private C4Diagram? _diagram;
+
     protected override LayoutGraph BuildGraph(DiagramModel diagram)
     {
         var g  = new LayoutGraph();
-        var c4 = (C4Diagram)diagram;
+        _diagram = (C4Diagram)diagram;
 
-        foreach (var el in c4.Elements.Values) g.AddNode(el.Id);
-        foreach (var rel in c4.Relationships)
+        foreach (var el in _diagram.Elements.Values) g.AddNode(el.Id);
+        foreach (var rel in _diagram.Relationships)
         {
             g.AddNode(rel.FromId);
             g.AddNode(rel.ToId);
             g.AddEdge(rel.FromId, rel.ToId);
         }
         return g;
+    }
+
+    protected override string? GetNodeLabel(string nodeId)
+    {
+        if (_diagram is null) return null;
+        return _diagram.Elements.TryGetValue(nodeId, out var el)
+            ? (el.Label ?? nodeId)
+            : null;
     }
 }

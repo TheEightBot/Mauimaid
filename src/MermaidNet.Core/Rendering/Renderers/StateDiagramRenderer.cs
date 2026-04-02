@@ -17,7 +17,9 @@ public sealed class StateDiagramRenderer : DiagramRendererBase
         var sd     = (StateDiagram)diagram;
         var theme  = ResolveTheme(options);
         var layout = await LayoutEngineFactory.GetRequiredEngine(DiagramType)
-            .ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+            .ComputeLayoutAsync(diagram,
+                new LayoutOptions { TextMeasurer = t => context.MeasureText(t, DefaultText(theme)) },
+                cancellationToken);
 
         context.Clear(options.Background);
 

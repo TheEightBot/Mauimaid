@@ -16,7 +16,9 @@ public sealed class ArchitectureRenderer : DiagramRendererBase
     {
         var theme  = ResolveTheme(options);
         var engine = LayoutEngineFactory.GetRequiredEngine(DiagramType);
-        var layout = await engine.ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+        var layout = await engine.ComputeLayoutAsync(diagram,
+            new LayoutOptions { TextMeasurer = t => context.MeasureText(t, DefaultText(theme)) },
+            cancellationToken);
 
         context.Clear(options.Background);
 

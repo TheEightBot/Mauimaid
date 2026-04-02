@@ -64,6 +64,15 @@ public sealed class ThemeVariables
     public MermaidColor GitTagLabelColor       { get; set; } = MermaidColor.White;
     public MermaidColor GitTagBkgColor         { get; set; } = MermaidColor.Parse("#e63946");
 
+    // --- Pie / chart colors ---
+    public MermaidColor[] PieChartColors { get; set; } =
+    [
+        MermaidColor.Parse("#ffd700"), MermaidColor.Parse("#ff8c00"),
+        MermaidColor.Parse("#ff6347"), MermaidColor.Parse("#4682b4"),
+        MermaidColor.Parse("#32cd32"), MermaidColor.Parse("#ba55d3"),
+        MermaidColor.Parse("#20b2aa"), MermaidColor.Parse("#dc143c"),
+    ];
+
     // --- Typography ---
     public string FontFamily                   { get; set; } = "\"trebuchet ms\", verdana, arial, sans-serif";
     public float  FontSize                     { get; set; } = 14f;
@@ -75,5 +84,11 @@ public sealed class ThemeVariables
     public float  NodeBorderWidth             { get; set; } = 1.5f;
 
     /// <summary>Creates a deep copy of this theme.</summary>
-    public ThemeVariables Clone() => (ThemeVariables)MemberwiseClone();
+    public ThemeVariables Clone()
+    {
+        var clone = (ThemeVariables)MemberwiseClone();
+        clone.GitBranchColors = (MermaidColor[])GitBranchColors.Clone();
+        clone.PieChartColors  = (MermaidColor[])PieChartColors.Clone();
+        return clone;
+    }
 }

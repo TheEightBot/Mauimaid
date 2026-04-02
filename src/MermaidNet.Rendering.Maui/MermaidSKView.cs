@@ -44,13 +44,22 @@ public class MermaidSKView : SKCanvasView
     public static readonly BindableProperty ParseErrorProperty =
         BindableProperty.Create(nameof(ParseError), typeof(string), typeof(MermaidSKView));
 
+    /// <summary>
+    /// Optional custom theme override. When set, overrides <see cref="MermaidTheme"/>
+    /// and applies the supplied <see cref="ThemeVariables"/> to all renders.
+    /// </summary>
+    public static readonly BindableProperty ThemeOverrideProperty =
+        BindableProperty.Create(nameof(ThemeOverride), typeof(ThemeVariables), typeof(MermaidSKView),
+            propertyChanged: (b, _, _) => ((MermaidSKView)b).InvalidateSurface());
+
     // ── Property accessors ───────────────────────────────────────────────────
 
-    public string?      Source       { get => (string?)GetValue(SourceProperty);      set => SetValue(SourceProperty, value); }
-    public MermaidTheme MermaidTheme { get => (MermaidTheme)GetValue(MermaidThemeProperty); set => SetValue(MermaidThemeProperty, value); }
-    public float        RenderScale  { get => (float)GetValue(RenderScaleProperty);   set => SetValue(RenderScaleProperty, value); }
-    public bool         EnablePanZoom{ get => (bool)GetValue(EnablePanZoomProperty);  set => SetValue(EnablePanZoomProperty, value); }
-    public string?      ParseError   { get => (string?)GetValue(ParseErrorProperty);  set => SetValue(ParseErrorProperty, value); }
+    public string?         Source        { get => (string?)GetValue(SourceProperty);      set => SetValue(SourceProperty, value); }
+    public MermaidTheme    MermaidTheme  { get => (MermaidTheme)GetValue(MermaidThemeProperty); set => SetValue(MermaidThemeProperty, value); }
+    public float           RenderScale   { get => (float)GetValue(RenderScaleProperty);   set => SetValue(RenderScaleProperty, value); }
+    public bool            EnablePanZoom { get => (bool)GetValue(EnablePanZoomProperty);  set => SetValue(EnablePanZoomProperty, value); }
+    public string?         ParseError    { get => (string?)GetValue(ParseErrorProperty);  set => SetValue(ParseErrorProperty, value); }
+    public ThemeVariables? ThemeOverride { get => (ThemeVariables?)GetValue(ThemeOverrideProperty); set => SetValue(ThemeOverrideProperty, value); }
 
     // ── State ────────────────────────────────────────────────────────────────
 
@@ -129,10 +138,11 @@ public class MermaidSKView : SKCanvasView
 
         var opts = new RenderOptions
         {
-            Theme      = MermaidTheme,
-            Background = MermaidColor.Transparent,
-            Width      = renderCtx.Width,
-            Height     = renderCtx.Height,
+            Theme         = MermaidTheme,
+            ThemeOverride = ThemeOverride,
+            Background    = MermaidColor.Transparent,
+            Width         = renderCtx.Width,
+            Height        = renderCtx.Height,
         };
 
         var renderTask = renderer.RenderAsync(_model, renderCtx, opts);

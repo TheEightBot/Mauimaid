@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace MermaidNet.Core.Common;
 
 /// <summary>
@@ -24,6 +26,11 @@ public sealed class ThemeBuilder
     public ThemeBuilder WithBackground(string hex)             { _vars.Background = MermaidColor.Parse(hex); return this; }
     public ThemeBuilder WithFontFamily(string family)          { _vars.FontFamily = family; return this; }
     public ThemeBuilder WithFontSize(float size)               { _vars.FontSize = size; return this; }
+    public ThemeBuilder WithPieChartColors(params string[] hexColors)
+    {
+        _vars.PieChartColors = hexColors.Select(MermaidColor.Parse).ToArray();
+        return this;
+    }
 
     /// <summary>Builds the final <see cref="ThemeVariables"/>.</summary>
     public ThemeVariables Build() => _vars.Clone();

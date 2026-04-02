@@ -55,6 +55,13 @@ public static class ThemeManager
         ActorLineColor      = MermaidColor.Parse("#81b1db"),
         SignalColor         = MermaidColor.Parse("#cdd3de"),
         SignalTextColor     = MermaidColor.Parse("#cdd3de"),
+        PieChartColors      = new[]
+        {
+            MermaidColor.Parse("#4fc3f7"), MermaidColor.Parse("#81d4fa"),
+            MermaidColor.Parse("#b3e5fc"), MermaidColor.Parse("#29b6f6"),
+            MermaidColor.Parse("#0288d1"), MermaidColor.Parse("#0277bd"),
+            MermaidColor.Parse("#01579b"), MermaidColor.Parse("#80deea"),
+        },
     };
 
     private static ThemeVariables BuildForest() => new()
@@ -73,6 +80,13 @@ public static class ThemeManager
         TitleColor          = MermaidColor.Parse("#000"),
         NoteBkgColor        = MermaidColor.Parse("#fffdb5"),
         NoteBorderColor     = MermaidColor.Parse("#aaaa33"),
+        PieChartColors      = new[]
+        {
+            MermaidColor.Parse("#1b5e20"), MermaidColor.Parse("#2e7d32"),
+            MermaidColor.Parse("#388e3c"), MermaidColor.Parse("#43a047"),
+            MermaidColor.Parse("#4caf50"), MermaidColor.Parse("#66bb6a"),
+            MermaidColor.Parse("#81c784"), MermaidColor.Parse("#a5d6a7"),
+        },
     };
 
     private static ThemeVariables BuildNeutral() => new()

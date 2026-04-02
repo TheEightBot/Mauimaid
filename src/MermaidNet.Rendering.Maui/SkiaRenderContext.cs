@@ -312,7 +312,7 @@ public sealed class SkiaRenderContext : IRenderContext, IDisposable
         var font = _fontCache.GetFont(style.FontFamily, style.FontSize * PixelScale, style.Bold, style.Italic);
         font.GetFontMetrics(out var metrics);
         float w = font.MeasureText(text) / PixelScale;
-        float h = (metrics.Descent - metrics.Ascent) / PixelScale;
+        float h = (metrics.Descent - metrics.Ascent + Math.Max(0, metrics.Leading)) / PixelScale;
         return new MermaidSize(w, h);
     }
 
