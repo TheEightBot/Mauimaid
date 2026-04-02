@@ -1,3 +1,5 @@
+using MermaidNet.Core.Common;
+
 namespace MermaidNet.Core.Layout;
 
 /// <summary>
@@ -5,6 +7,16 @@ namespace MermaidNet.Core.Layout;
 /// </summary>
 public sealed class LayoutOptions
 {
+    // ── Text measurement ─────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Optional delegate that measures the rendered size of a text string.
+    /// When supplied, node sizes are expanded to fit their label text (plus
+    /// <see cref="NodePaddingX"/>/<see cref="NodePaddingY"/>).
+    /// When <see langword="null"/>, nodes use the fixed minimum sizes.
+    /// </summary>
+    public Func<string, MermaidSize>? TextMeasurer { get; set; }
+
     // ── Spacing ─────────────────────────────────────────────────────────────
 
     /// <summary>Minimum horizontal distance between adjacent nodes in logical pixels.</summary>

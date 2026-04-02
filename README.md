@@ -77,8 +77,15 @@ builder.Services.AddMermaidNet();
 
 ```razor
 <!-- Component -->
-<MermaidDiagram Source="@diagram" />
+<MermaidView Source="@diagram" Theme="MermaidTheme.Default" />
 ```
+
+## Documentation
+
+- [Supported Diagram Types](docs/supported-diagrams.md)
+- [Theming Guide](docs/theming.md)
+- [Contributing](docs/contributing.md)
+- [Changelog](CHANGELOG.md)
 
 ## Architecture
 

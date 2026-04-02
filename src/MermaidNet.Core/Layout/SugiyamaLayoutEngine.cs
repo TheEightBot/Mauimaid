@@ -31,12 +31,35 @@ internal abstract class SugiyamaLayoutEngine : ILayoutEngine
     protected abstract LayoutGraph BuildGraph(DiagramModel diagram);
 
     /// <summary>
+    /// Subclasses may override to return the display label for a given node.
+    /// The default returns <see langword="null"/> (no label-aware sizing).
+    /// </summary>
+    protected virtual string? GetNodeLabel(string nodeId) => null;
+
+    /// <summary>
     /// Subclasses may override to supply per-node sizes.
-    /// Default returns minimum node size from options.
+    /// When <see cref="LayoutOptions.TextMeasurer"/> is set and
+    /// <see cref="GetNodeLabel"/> returns a non-empty string, the node is sized
+    /// to fit its label text (plus padding); otherwise the minimum sizes apply.
     /// </summary>
     protected virtual (float W, float H) NodeSize(string nodeId, LayoutOptions options)
-        => (options.MinNodeWidth + options.NodePaddingX * 2,
-            options.MinNodeHeight + options.NodePaddingY * 2);
+    {
+        var label = GetNodeLabel(nodeId);
+        if (!string.IsNullOrEmpty(label) && options.TextMeasurer is not null)
+        {
+            var measured = options.TextMeasurer(label);
+            if (!measured.IsEmpty)
+            {
+                var w = Math.Max(measured.Width  + options.NodePaddingX * 2,
+                                 options.MinNodeWidth + options.NodePaddingX * 2);
+                var h = Math.Max(measured.Height + options.NodePaddingY * 2,
+                                 options.MinNodeHeight + options.NodePaddingY * 2);
+                return (w, h);
+            }
+        }
+        return (options.MinNodeWidth  + options.NodePaddingX * 2,
+                options.MinNodeHeight + options.NodePaddingY * 2);
+    }
 
     // ── Core pipeline ────────────────────────────────────────────────────────
 

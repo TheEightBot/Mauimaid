@@ -1,0 +1,77 @@
+@page "/editor"
+@rendermode InteractiveServer
+@implements IDisposable
+
+<PageTitle>Live Editor — MermaidNet</PageTitle>
+
+<h1>Live Editor</h1>
+
+<div class="editor-layout">
+    <div class="editor-pane">
+        <div class="editor-toolbar">
+            <label>Theme:
+                <select @onchange="OnThemeChange">
+                    @foreach (var t in Enum.GetValues<MermaidTheme>())
+                    {
+                        <option value="@t" selected="@(t == _theme)">@t</option>
+                    }
+                </select>
+            </label>
+        </div>
+        <textarea class="source-textarea"
+                  value="@_source"
+                  @oninput="OnSourceInput"
+                  placeholder="Enter Mermaid source here..."
+                  spellcheck="false"></textarea>
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div class="parse-error">@_error</div>
+        }
+    </div>
+    <div class="preview-pane">
+        @if (!string.IsNullOrWhiteSpace(_debouncedSource))
+        {
+            <MermaidView Source="@_debouncedSource"
+                         Width="700"
+                         Height="500"
+                         Theme="@_theme" />
+        }
+        else
+        {
+            <div class="preview-placeholder">Enter Mermaid source on the left to see a live preview.</div>
+        }
+    </div>
+</div>
+
+@code {
+    private const string DefaultSource =
+        "flowchart LR\n    A[Start] --> B{Decision}\n    B -- Yes --> C[Do thing]\n    B -- No  --> D[Skip]\n    C --> E[End]\n    D --> E";
+
+    private string _source = DefaultSource;
+    private string _debouncedSource = DefaultSource;
+    private string _error = "";
+    private MermaidTheme _theme = MermaidTheme.Default;
+
+    private System.Threading.Timer? _debounceTimer;
+
+    private void OnSourceInput(ChangeEventArgs e)
+    {
+        _source = e.Value?.ToString() ?? "";
+        _error = "";
+
+        _debounceTimer?.Dispose();
+        _debounceTimer = new System.Threading.Timer(_ =>
+        {
+            _debouncedSource = _source;
+            InvokeAsync(StateHasChanged);
+        }, null, TimeSpan.FromMilliseconds(300), Timeout.InfiniteTimeSpan);
+    }
+
+    private void OnThemeChange(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<MermaidTheme>(e.Value?.ToString(), out var t))
+            _theme = t;
+    }
+
+    public void Dispose() => _debounceTimer?.Dispose();
+}

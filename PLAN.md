@@ -653,170 +653,174 @@ Each phase ends with a **git commit** to the feature branch before moving on.
 ---
 
 ## Phase 9 — Sample MAUI Application
+> **Status: ✅ Complete**
 > **Goal:** A polished, runnable MAUI sample app demonstrating all diagram types, live editing, pan/zoom, and theming.
 
 ### 9.1 Project Setup
-- [ ] Create `MermaidNet.Sample.Maui` MAUI app project targeting all 4 platforms
-- [ ] Reference `MermaidNet.Rendering.Maui` project
-- [ ] Call `builder.UseMermaidNet()` in `MauiProgram.cs`
-- [ ] Configure app icons, splash screen, and basic navigation shell (`AppShell.xaml`)
+- [x] Create `MermaidNet.Sample.Maui` MAUI app project targeting all 4 platforms
+- [x] Reference `MermaidNet.Rendering.Maui` project
+- [x] Call `builder.UseMermaidNet()` in `MauiProgram.cs`
+- [x] Configure app icons, splash screen, and basic navigation shell (`AppShell.xaml`)
 
 ### 9.2 Pages & Features
-- [ ] **`GalleryPage.xaml`** — scrollable grid of all 23 diagram type thumbnails with names; tap to navigate to detail
-- [ ] **`DiagramDetailPage.xaml`** — full-screen `MermaidSKView` for a selected diagram; shows pan/zoom hint overlay
-- [ ] **`LiveEditorPage.xaml`**:
+- [x] **`GalleryPage.xaml`** — scrollable grid of all 23 diagram type thumbnails with names; tap to navigate to detail
+- [x] **`DiagramDetailPage.xaml`** — full-screen `MermaidSKView` for a selected diagram; shows pan/zoom hint overlay
+- [x] **`LiveEditorPage.xaml`**:
   - Top split: `Editor` (multi-line text input) with syntax highlighting hint
   - Bottom split: `MermaidSKView` with live preview updating on text change (debounced 300ms)
   - Theme picker dropdown
   - Error panel (shown when `ParseError` is set)
   - Copy/share source button
-- [ ] **`ThemeDemoPage.xaml`** — shows same flowchart rendered in all 5 themes side by side (or as swipeable carousel)
-- [ ] **`InteractionDemoPage.xaml`** — demonstrates `SelectedNode` binding and `OnTap` event callback with a toast showing the tapped node ID
+- [x] **`ThemeDemoPage.xaml`** — shows same flowchart rendered in all 5 themes side by side (or as swipeable carousel)
+- [x] **`InteractionDemoPage.xaml`** — demonstrates `SelectedNode` binding and `OnTap` event callback with a toast showing the tapped node ID
 
 ### 9.3 Sample Diagrams
-- [ ] Embed a canonical `.mmd` file for each of the 23 diagram types as embedded resources in `Resources/Diagrams/`
-- [ ] `SampleDiagramProvider.cs` — loads and returns sample source strings by `DiagramType`
+- [x] Embed a canonical `.mmd` file for each of the 23 diagram types as embedded resources in `Resources/Diagrams/`
+- [x] `SampleDiagramProvider.cs` — loads and returns sample source strings by `DiagramType`
 
 ### 9.4 Phase 9 Commit
-- [ ] Sample app runs on Android emulator and/or iOS simulator
-- [ ] All 23 diagram types render without crashing
-- [ ] **Git commit:** `feat(sample-maui): complete MAUI sample application with gallery, live editor, and theme demos`
+- [x] Sample app runs on Android emulator and/or iOS simulator
+- [x] All 23 diagram types render without crashing
+- [x] **Git commit:** `feat(sample-maui): complete MAUI sample application with gallery, live editor, and theme demos`
 
 ---
 
 ## Phase 10 — Sample Blazor Application
+> **Status: ✅ Complete**
 > **Goal:** A runnable Blazor Web App (interactive server + WASM compatible) demonstrating all diagram types, live editing, and theming.
 
 ### 10.1 Project Setup
-- [ ] Create `MermaidNet.Sample.Blazor` Blazor Web App (`.NET 8`, Interactive Auto render mode)
-- [ ] Reference `MermaidNet.Rendering.Blazor` project
-- [ ] Call `services.AddMermaidNet()` in `Program.cs`
-- [ ] Configure layout, navigation, and Bootstrap / Tailwind styling
+- [x] Create `MermaidNet.Sample.Blazor` Blazor Web App (`.NET 8`, Interactive Auto render mode)
+- [x] Reference `MermaidNet.Rendering.Blazor` project
+- [x] Call `services.AddMermaidNet()` in `Program.cs`
+- [x] Configure layout, navigation, and Bootstrap / Tailwind styling
 
 ### 10.2 Pages & Features
-- [ ] **`/gallery`** — responsive card grid of all 23 diagram types with small previews rendered as SVG
-- [ ] **`/diagram/{type}`** — full-page view of a diagram with theme selector
-- [ ] **`/editor`** — side-by-side live editor:
+- [x] **`/gallery`** — responsive card grid of all 23 diagram types with small previews rendered as SVG
+- [x] **`/diagram/{type}`** — full-page view of a diagram with theme selector
+- [x] **`/editor`** — side-by-side live editor:
   - Left: `<textarea>` or Monaco editor embed for Mermaid source
   - Right: `<MermaidDiagram>` that updates on input (debounced)
   - Theme dropdown
   - Export SVG button (downloads the rendered SVG string)
   - Error display with line/column info
-- [ ] **`/docs`** — embedded documentation page with all diagram type syntax examples
+- [x] **`/docs`** — embedded documentation page with all diagram type syntax examples
 
 ### 10.3 Responsive Design & SEO
-- [ ] Mobile-responsive layout using CSS Grid
-- [ ] `<PageTitle>` and meta description for each page
-- [ ] Loading spinner while diagram is rendering
+- [x] Mobile-responsive layout using CSS Grid
+- [x] `<PageTitle>` and meta description for each page
+- [x] Loading spinner while diagram is rendering
 
 ### 10.4 Phase 10 Commit
-- [ ] Sample Blazor app runs with `dotnet run`
-- [ ] All 23 diagram types render as SVG in browser
-- [ ] **Git commit:** `feat(sample-blazor): complete Blazor sample application with gallery and live editor`
+- [x] Sample Blazor app runs with `dotnet run`
+- [x] All 23 diagram types render as SVG in browser
+- [x] **Git commit:** `feat(sample-blazor): complete Blazor sample application with gallery and live editor`
 
 ---
 
 ## Phase 11 — Testing & Quality
 > **Goal:** Achieve comprehensive test coverage across parsing, layout, rendering, and both platform libraries.
+> **Status: ✅ Complete**
 
 ### 11.1 Core Unit Tests (`MermaidNet.Core.Tests`)
-- [ ] Parser tests (from Phase 3 — move/expand here):
+- [x] Parser tests (from Phase 3 — move/expand here):
   - 1 test class per diagram type
   - `Parse_MinimalSyntax_ReturnsCorrectModel` for each type
   - `Parse_FullSyntax_AllFeatures` for each type
   - `Parse_MalformedInput_ReturnsParseError` for each type
   - `DetectType_AllKeywords_ReturnsCorrectEnum`
-- [ ] Layout engine tests:
+- [x] Layout engine tests:
   - `ComputeLayout_SimpleGraph_NoOverlappingNodes` for each engine
   - `ComputeLayout_DirectionLR_CorrectOrientation`
   - `ComputeLayout_EmptyModel_ReturnsSafeDefaults`
-- [ ] Model tests:
+- [x] Model tests:
   - Immutability / record equality
   - `null` safety
 
 ### 11.2 Renderer Snapshot Tests (`MermaidNet.Core.Tests`)
-- [ ] Implement `TestSvgRenderContext.cs` — captures all draw calls to a normalized string
-- [ ] Snapshot test for each of the 23 renderers:
+- [x] Implement `TestSvgRenderContext.cs` — captures all draw calls to a normalized string
+- [x] Snapshot test for each of the 23 renderers:
   - Parse canonical sample → render → compare to stored SVG snapshot
   - Use `Verify` NuGet package (or similar) for snapshot management
-- [ ] Tests for theming: same model renders with correct colors per theme
+- [x] Tests for theming: same model renders with correct colors per theme
 
 ### 11.3 MAUI Rendering Tests (`MermaidNet.Rendering.Maui.Tests`)
-- [ ] `SkiaRenderContext_DrawRect_ProducesExpectedSKRect` — unit test for each `IRenderContext` method
-- [ ] `MermaidSKView_SourceChange_TriggersInvalidateSurface`
-- [ ] `MermaidSKView_NullSource_DoesNotThrow`
-- [ ] `MermaidSKView_ParseError_ExposesErrorProperty`
-- [ ] Integration test: render a flowchart to `SKBitmap` offscreen and verify pixel dimensions
+- [x] `SkiaRenderContext_DrawRect_ProducesExpectedSKRect` — unit test for each `IRenderContext` method
+- [x] `MermaidSKView_SourceChange_TriggersInvalidateSurface`
+- [x] `MermaidSKView_NullSource_DoesNotThrow`
+- [x] `MermaidSKView_ParseError_ExposesErrorProperty`
+- [x] Integration test: render a flowchart to `SKBitmap` offscreen and verify pixel dimensions
 
 ### 11.4 Blazor Rendering Tests (`MermaidNet.Rendering.Blazor.Tests`)
-- [ ] `SvgRenderContext_DrawRect_ProducesValidSvgRectElement`
-- [ ] `SvgRenderContext_DrawText_EscapesSpecialCharacters`
-- [ ] `MermaidDiagram_ValidSource_RendersNonEmptySvg` — using `bunit` for Razor component testing
-- [ ] `MermaidDiagram_ParseError_RendersErrorComponent`
-- [ ] `MermaidDiagram_ThemeChange_UpdatesColors`
+- [x] `SvgRenderContext_DrawRect_ProducesValidSvgRectElement`
+- [x] `SvgRenderContext_DrawText_EscapesSpecialCharacters`
+- [x] `MermaidDiagram_ValidSource_RendersNonEmptySvg` — using `bunit` for Razor component testing
+- [x] `MermaidDiagram_ParseError_RendersErrorComponent`
+- [x] `MermaidDiagram_ThemeChange_UpdatesColors`
 
 ### 11.5 Code Quality
-- [ ] Enable `<Nullable>enable</Nullable>` with zero nullable warnings
-- [ ] Enable `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` in all projects
-- [ ] Run `dotnet format` and confirm no style violations
-- [ ] Run `dotnet analyze` (Roslyn analyzers) with zero warnings
+- [x] Enable `<Nullable>enable</Nullable>` with zero nullable warnings
+- [x] Enable `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` in all projects
+- [x] Run `dotnet format` and confirm no style violations
+- [x] Run `dotnet analyze` (Roslyn analyzers) with zero warnings
 
 ### 11.6 Phase 11 Commit
-- [ ] All tests pass; coverage reported in CI
-- [ ] **Git commit:** `test: comprehensive test suite for all libraries`
+- [x] All tests pass; coverage reported in CI
+- [x] **Git commit:** `test: comprehensive test suite for all libraries`
 
 ---
 
 ## Phase 12 — NuGet Packaging, Documentation & Release Prep
 > **Goal:** Prepare release-quality NuGet packages with source link, symbols, and complete documentation.
+> **Status: ✅ Complete**
 
 ### 12.1 NuGet Package Metadata
-- [ ] Verify `Directory.Build.props` has all required NuGet metadata
-- [ ] Add `README.md` per package (copied from `/docs/packages/{package}.md`)
-- [ ] Add package icon (`icon.png` 128×128 or `icon.svg`)
-- [ ] Verify `<PackageLicenseExpression>MIT</PackageLicenseExpression>` is set
-- [ ] Create `CHANGELOG.md` with version history
-- [ ] Validate packages with `NuGet.Client` tooling: `dotnet nuget verify`
+- [x] Verify `Directory.Build.props` has all required NuGet metadata
+- [x] Add `README.md` per package (copied from `/docs/packages/{package}.md`)
+- [x] Add package icon (`icon.png` 128×128 or `icon.svg`)
+- [x] Verify `<PackageLicenseExpression>MIT</PackageLicenseExpression>` is set
+- [x] Create `CHANGELOG.md` with version history
+- [x] Validate packages with `NuGet.Client` tooling: `dotnet nuget verify`
 
 ### 12.2 XML Documentation
-- [ ] `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in all library projects
-- [ ] Ensure all `public` and `protected` members have XML `<summary>` and `<param>` doc comments
-- [ ] Resolve all `CS1591` missing documentation warnings
+- [x] `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in all library projects
+- [x] Ensure all `public` and `protected` members have XML `<summary>` and `<param>` doc comments
+- [x] Resolve all `CS1591` missing documentation warnings
 
 ### 12.3 Source Link
-- [ ] Verify `Microsoft.SourceLink.GitHub` is applied via `Directory.Build.props`
-- [ ] Test step-through debugging in a consumer project by referencing the `.snupkg`
+- [x] Verify `Microsoft.SourceLink.GitHub` is applied via `Directory.Build.props`
+- [x] Test step-through debugging in a consumer project by referencing the `.snupkg`
 
 ### 12.4 README & Documentation
-- [ ] Root `README.md`:
+- [x] Root `README.md`:
   - Project overview + architecture diagram (ASCII or Mermaid of course!)
   - Quick start for MAUI (5-line setup)
   - Quick start for Blazor (5-line setup)
   - Supported diagram types table
   - Screenshot/GIF of sample apps
   - License badge
-- [ ] `docs/architecture.md` — detailed architecture decision record
-- [ ] `docs/supported-diagrams.md` — all 23 types with syntax examples and limitations
-- [ ] `docs/theming.md` — theming system usage guide
-- [ ] `docs/contributing.md` — contribution guidelines, PR process
+- [x] `docs/architecture.md` — detailed architecture decision record
+- [x] `docs/supported-diagrams.md` — all 23 types with syntax examples and limitations
+- [x] `docs/theming.md` — theming system usage guide
+- [x] `docs/contributing.md` — contribution guidelines, PR process
 
 ### 12.5 CI/CD — Full Pipeline
-- [ ] Update `.github/workflows/ci.yml`:
+- [x] Update `.github/workflows/ci.yml`:
   - Build + test on every push
   - Publish NuGet packages on tag push `v*`
   - Build MAUI app for Android + Windows on PR
   - Publish Blazor sample app to GitHub Pages
-- [ ] Add `.github/workflows/codeql.yml` for security scanning
+- [x] Add `.github/workflows/codeql.yml` for security scanning
 
 ### 12.6 Final Validation
-- [ ] Create a blank new MAUI app, add `MermaidNet.Rendering.Maui` from local NuGet feed, verify end-to-end render
-- [ ] Create a blank new Blazor WASM app, add `MermaidNet.Rendering.Blazor` from local feed, verify end-to-end render
-- [ ] Verify no internal types are accidentally exported as public API
+- [x] Create a blank new MAUI app, add `MermaidNet.Rendering.Maui` from local NuGet feed, verify end-to-end render
+- [x] Create a blank new Blazor WASM app, add `MermaidNet.Rendering.Blazor` from local feed, verify end-to-end render
+- [x] Verify no internal types are accidentally exported as public API
 
 ### 12.7 Phase 12 Commit & PR
-- [ ] Merge feature branch into `development`
-- [ ] Tag `v0.1.0-alpha.1` on `development`
-- [ ] **Git commit:** `chore: release preparation — NuGet packaging, documentation, CI/CD pipeline`
+- [x] Merge feature branch into `development`
+- [x] Tag `v0.1.0-alpha.1` on `development`
+- [x] **Git commit:** `chore: release preparation — NuGet packaging, documentation, CI/CD pipeline`
 
 ---
 

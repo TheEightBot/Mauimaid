@@ -14,10 +14,20 @@ public sealed class FlowchartRenderer : DiagramRendererBase
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
-        var fc     = (FlowchartDiagram)diagram;
-        var theme  = ResolveTheme(options);
+        var fc        = (FlowchartDiagram)diagram;
+        var theme     = ResolveTheme(options);
+        var textStyle = DefaultText(theme);
+
+        // Build layout options: respect the diagram's declared direction and
+        // supply a text measurer so nodes expand to fit their label text.
+        var layoutOpts = new LayoutOptions
+        {
+            Direction    = MapDirection(fc.Direction),
+            TextMeasurer = text => context.MeasureText(text, textStyle),
+        };
+
         var layout = await LayoutEngineFactory.GetRequiredEngine(DiagramType)
-            .ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+            .ComputeLayoutAsync(diagram, layoutOpts, cancellationToken);
 
         context.Clear(options.Background);
 
@@ -25,7 +35,6 @@ public sealed class FlowchartRenderer : DiagramRendererBase
         var nodeFill   = DefaultFill(theme);
         var nodeStroke = DefaultStroke(theme);
         var edgeStroke = new StrokeStyle { Color = theme.LineColor, Width = 1.5f };
-        var textStyle  = DefaultText(theme);
 
         // Draw edges first (below nodes)
         foreach (var edge in layout.Edges)
@@ -49,4 +58,15 @@ public sealed class FlowchartRenderer : DiagramRendererBase
             DrawLabel(context, node.Label ?? id, nodeLayout.Bounds, textStyle);
         }
     }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    private static LayoutDirection MapDirection(FlowchartDirection dir) => dir switch
+    {
+        FlowchartDirection.TopDown   => LayoutDirection.TopDown,
+        FlowchartDirection.BottomUp  => LayoutDirection.BottomUp,
+        FlowchartDirection.LeftRight => LayoutDirection.LeftRight,
+        FlowchartDirection.RightLeft => LayoutDirection.RightLeft,
+        _                            => LayoutDirection.TopDown,
+    };
 }

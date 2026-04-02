@@ -1,0 +1,40 @@
+@page "/diagram/{DiagramType}"
+@rendermode InteractiveServer
+
+<PageTitle>@DiagramType — MermaidNet</PageTitle>
+<h1>@DiagramType</h1>
+
+@if (_source is not null)
+{
+    <MermaidView Source="@_source" Width="900" Height="600" Theme="@_theme" />
+
+    <div style="margin-top:16px">
+        <label>Theme:
+            <select @onchange="OnThemeChange">
+                @foreach (var t in Enum.GetValues<MermaidTheme>())
+                {
+                    <option value="@t">@t</option>
+                }
+            </select>
+        </label>
+    </div>
+}
+else
+{
+    <p>Unknown diagram type.</p>
+}
+
+@code {
+    [Parameter] public string DiagramType { get; set; } = "";
+    private string? _source;
+    private MermaidTheme _theme = MermaidTheme.Default;
+
+    protected override void OnParametersSet()
+    {
+        if (Enum.TryParse<MermaidNet.Core.Models.DiagramType>(DiagramType, true, out var type))
+            _source = MermaidNet.Sample.Blazor.Data.SampleDiagrams.Get(type);
+    }
+
+    private void OnThemeChange(ChangeEventArgs e)
+        => Enum.TryParse<MermaidTheme>(e.Value?.ToString(), out _theme);
+}

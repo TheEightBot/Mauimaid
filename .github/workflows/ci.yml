@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [ main, development, 'feature/**' ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, development ]
 
@@ -16,33 +17,39 @@ jobs:
     name: Build & Test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '9.0.x'
 
       - name: Restore
-        run: dotnet restore MermaidNet.sln
+        run: |
+          dotnet restore src/MermaidNet.Core/MermaidNet.Core.csproj
+          dotnet restore src/MermaidNet.Rendering.Blazor/MermaidNet.Rendering.Blazor.csproj
+          dotnet restore tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj
+          dotnet restore tests/MermaidNet.Rendering.Blazor.Tests/MermaidNet.Rendering.Blazor.Tests.csproj
         env:
           ContinuousIntegrationBuild: true
 
       - name: Build
-        run: dotnet build MermaidNet.sln --no-restore -c Release
+        run: |
+          dotnet build src/MermaidNet.Core/MermaidNet.Core.csproj -c Release --no-restore
+          dotnet build src/MermaidNet.Rendering.Blazor/MermaidNet.Rendering.Blazor.csproj -c Release --no-restore
+          dotnet build tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj -c Release --no-restore
+          dotnet build tests/MermaidNet.Rendering.Blazor.Tests/MermaidNet.Rendering.Blazor.Tests.csproj -c Release --no-restore
         env:
           ContinuousIntegrationBuild: true
 
-      - name: Test
-        run: dotnet test MermaidNet.sln --no-build -c Release --logger trx --results-directory TestResults/
-        env:
-          ContinuousIntegrationBuild: true
+      - name: Test — Core
+        run: dotnet test tests/MermaidNet.Core.Tests/MermaidNet.Core.Tests.csproj --no-build -c Release --logger trx --results-directory TestResults/
 
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
+      - name: Test — Blazor Rendering
+        run: dotnet test tests/MermaidNet.Rendering.Blazor.Tests/MermaidNet.Rendering.Blazor.Tests.csproj --no-build -c Release --logger trx --results-directory TestResults/
+
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-results
@@ -54,24 +61,44 @@ jobs:
     needs: build-and-test
     if: github.ref == 'refs/heads/development' || startsWith(github.ref, 'refs/tags/v')
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '9.0.x'
 
       - name: Restore
-        run: dotnet restore MermaidNet.sln
+        run: |
+          dotnet restore src/MermaidNet.Core/MermaidNet.Core.csproj
+          dotnet restore src/MermaidNet.Rendering.Blazor/MermaidNet.Rendering.Blazor.csproj
 
-      - name: Pack MermaidNet.Core
-        run: dotnet pack src/MermaidNet.Core/MermaidNet.Core.csproj -c Release --no-restore -o artifacts/
+      - name: Pack
+        run: |
+          dotnet pack src/MermaidNet.Core/MermaidNet.Core.csproj -c Release --no-restore -o artifacts/
+          dotnet pack src/MermaidNet.Rendering.Blazor/MermaidNet.Rendering.Blazor.csproj -c Release --no-restore -o artifacts/
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: nuget-packages
           path: artifacts/
+
+  publish:
+    name: Publish to NuGet.org
+    runs-on: ubuntu-latest
+    needs: pack
+    if: startsWith(github.ref, 'refs/tags/v')
+    environment: nuget
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Push packages
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

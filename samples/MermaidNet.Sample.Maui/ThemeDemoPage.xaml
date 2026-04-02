@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maui="clr-namespace:MermaidNet.Rendering.Maui;assembly=MermaidNet.Rendering.Maui"
+             x:Class="MermaidNet.Sample.Maui.ThemeDemoPage"
+             Title="Theme Demo">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="8" Spacing="12">
+            <Label Text="Default Theme" FontAttributes="Bold" />
+            <maui:MermaidSKView x:Name="DefaultView"   HeightRequest="200" MermaidTheme="Default" />
+            <Label Text="Dark Theme" FontAttributes="Bold" />
+            <maui:MermaidSKView x:Name="DarkView"      HeightRequest="200" MermaidTheme="Dark" />
+            <Label Text="Forest Theme" FontAttributes="Bold" />
+            <maui:MermaidSKView x:Name="ForestView"    HeightRequest="200" MermaidTheme="Forest" />
+            <Label Text="Neutral Theme" FontAttributes="Bold" />
+            <maui:MermaidSKView x:Name="NeutralView"   HeightRequest="200" MermaidTheme="Neutral" />
+            <Label Text="Base Theme" FontAttributes="Bold" />
+            <maui:MermaidSKView x:Name="BaseView"      HeightRequest="200" MermaidTheme="Base" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

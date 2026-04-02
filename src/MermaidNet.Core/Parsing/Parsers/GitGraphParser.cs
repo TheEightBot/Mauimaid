@@ -63,7 +63,8 @@ public sealed class GitGraphParser : IDiagramParser
 
     private void ParseCommit(string options)
     {
-        var commit = new GitCommit { BranchName = _currentBranch, Order = _commitOrder++ };
+        var commit = new GitCommit { BranchName = _currentBranch, Order = _commitOrder, Id = $"commit-{_commitOrder}" };
+        _commitOrder++;
         // Parse options: id:"x", msg:"y", type:REVERSE/HIGHLIGHT, tag:"v"
         var parts = options.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         foreach (var part in parts)
