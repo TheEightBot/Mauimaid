@@ -29,7 +29,7 @@ public sealed class LayoutOptions
     public float NodePaddingX { get; set; } = 16f;
 
     /// <summary>Padding added inside each node bounding box (applied to label text measurement).</summary>
-    public float NodePaddingY { get; set; } = 8f;
+    public float NodePaddingY { get; set; } = 12f;
 
     // ── Direction ───────────────────────────────────────────────────────────
 

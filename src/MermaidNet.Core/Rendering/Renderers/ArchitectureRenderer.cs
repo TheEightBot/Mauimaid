@@ -10,13 +10,15 @@ public sealed class ArchitectureRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.ArchitectureDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
         var theme  = ResolveTheme(options);
         var engine = LayoutEngineFactory.GetRequiredEngine(DiagramType);
-        var layout = await engine.ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+        var layout = await engine.ComputeLayoutAsync(diagram,
+            new LayoutOptions { TextMeasurer = t => context.MeasureText(t, DefaultText(theme)) },
+            cancellationToken);
 
         context.Clear(options.Background);
 
@@ -33,5 +35,6 @@ public sealed class ArchitectureRenderer : DiagramRendererBase
             context.DrawRoundRect(nodeLayout.Bounds, 6f, 6f, fill, stroke);
             DrawLabel(context, id, nodeLayout.Bounds, text);
         }
+        return layout;
     }
 }

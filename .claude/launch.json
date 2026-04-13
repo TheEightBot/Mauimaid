@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "blazor-sample",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "samples/MermaidNet.Sample.Blazor", "--urls", "http://localhost:5050"],
+      "port": 5050
+    }
+  ]
+}

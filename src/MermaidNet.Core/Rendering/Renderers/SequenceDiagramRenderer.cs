@@ -12,7 +12,7 @@ public sealed class SequenceDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.SequenceDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -56,5 +56,6 @@ public sealed class SequenceDiagramRenderer : DiagramRendererBase
                 context.DrawArrowHead(prev, tip, ArrowHeadType.OpenArrow, actorFill, msgStroke);
             }
         }
+        return layout;
     }
 }

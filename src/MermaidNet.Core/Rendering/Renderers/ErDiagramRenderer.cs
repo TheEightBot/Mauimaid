@@ -10,14 +10,16 @@ public sealed class ErDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.ErDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
         var er     = (ErDiagram)diagram;
         var theme  = ResolveTheme(options);
         var layout = await LayoutEngineFactory.GetRequiredEngine(DiagramType)
-            .ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+            .ComputeLayoutAsync(diagram,
+                new LayoutOptions { TextMeasurer = t => context.MeasureText(t, DefaultText(theme)) },
+                cancellationToken);
 
         context.Clear(options.Background);
 
@@ -56,5 +58,6 @@ public sealed class ErDiagramRenderer : DiagramRendererBase
                 }
             }
         }
+        return layout;
     }
 }

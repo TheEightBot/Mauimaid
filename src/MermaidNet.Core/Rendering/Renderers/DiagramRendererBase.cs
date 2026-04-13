@@ -14,7 +14,7 @@ public abstract class DiagramRendererBase : IDiagramRenderer
     public abstract DiagramType DiagramType { get; }
 
     /// <inheritdoc/>
-    public abstract ValueTask RenderAsync(
+    public abstract ValueTask<DiagramLayout> RenderAsync(
         DiagramModel       diagram,
         IRenderContext     context,
         RenderOptions      options,
@@ -71,17 +71,34 @@ public abstract class DiagramRendererBase : IDiagramRenderer
 
     /// <summary>Resolves a default fill style from the given theme.</summary>
     protected static FillStyle DefaultFill(ThemeVariables theme) =>
-        new() { Kind = FillKind.Solid, Color = theme.PrimaryColor };
+        new() { Kind = FillKind.Solid, Color = theme.MainBkg };
 
     /// <summary>Resolves a default stroke style from the given theme.</summary>
     protected static StrokeStyle DefaultStroke(ThemeVariables theme) =>
-        new() { Color = theme.PrimaryBorderColor, Width = 1.5f };
+        new() { Color = theme.PrimaryBorderColor, Width = theme.LineWidth };
 
     /// <summary>Resolves a default text style from the given theme.</summary>
     protected static TextStyle DefaultText(ThemeVariables theme) =>
-        new() { Color = theme.PrimaryTextColor, FontSize = 14f };
+        new()
+        {
+            Color      = theme.PrimaryTextColor,
+            FontSize   = theme.FontSize,
+            FontFamily = ParseFirstFontFamily(theme.FontFamily),
+        };
 
-    /// <summary>Resolves theme variables from <see cref="RenderOptions"/>.</summary>
+    /// <summary>Resolves theme variables from <see cref="RenderOptions"/>, applying any override.</summary>
     protected static ThemeVariables ResolveTheme(RenderOptions options) =>
-        ThemeManager.GetTheme(options.Theme);
+        options.ThemeOverride ?? ThemeManager.GetTheme(options.Theme);
+
+    /// <summary>Extracts the first usable family name from a CSS font-family stack.</summary>
+    private static string ParseFirstFontFamily(string fontFamily)
+    {
+        if (string.IsNullOrWhiteSpace(fontFamily)) return "sans-serif";
+        foreach (var part in fontFamily.Split(','))
+        {
+            var name = part.Trim().Trim('"', '\'').Trim();
+            if (!string.IsNullOrEmpty(name)) return name;
+        }
+        return "sans-serif";
+    }
 }

@@ -1,3 +1,5 @@
+using MermaidNet.Core.Common;
+
 namespace MermaidNet.Sample.Maui;
 
 [QueryProperty(nameof(Source), "source")]
@@ -22,7 +24,21 @@ public partial class DiagramDetailPage : ContentPage
     public DiagramDetailPage()
     {
         InitializeComponent();
+        ThemePicker.SelectedIndex = 0;
     }
 
-    private void OnResetView(object sender, EventArgs e) => DiagramView.ResetView();
+    private void OnThemePickerChanged(object? sender, EventArgs e)
+    {
+        DiagramView.MermaidTheme = ThemePicker.SelectedIndex switch
+        {
+            1 => MermaidTheme.Dark,
+            2 => MermaidTheme.Forest,
+            3 => MermaidTheme.Neutral,
+            4 => MermaidTheme.Base,
+            _ => MermaidTheme.Default,
+        };
+    }
+
+    private void OnCenterView(object? sender, EventArgs e)  => DiagramView.CenterView();
+    private void OnResetView(object? sender, EventArgs e)   => DiagramView.ResetView();
 }

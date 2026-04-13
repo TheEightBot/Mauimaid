@@ -1,3 +1,4 @@
+using MermaidNet.Core.Layout;
 using MermaidNet.Core.Models;
 
 namespace MermaidNet.Core.Rendering;
@@ -22,8 +23,8 @@ public interface IDiagramRenderer
     /// <param name="context">Platform-specific rendering surface.</param>
     /// <param name="options">Rendering options such as theme, padding, and scale.</param>
     /// <param name="cancellationToken">Token for cooperative cancellation on long renders.</param>
-    /// <returns>A task that completes when rendering is finished.</returns>
-    ValueTask RenderAsync(
+    /// <returns>A task that completes with the <see cref="DiagramLayout"/> used during rendering.</returns>
+    ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram,
         IRenderContext context,
         RenderOptions options,

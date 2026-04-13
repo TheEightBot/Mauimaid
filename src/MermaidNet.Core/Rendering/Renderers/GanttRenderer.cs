@@ -10,7 +10,7 @@ public sealed class GanttRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.GanttChart;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
@@ -36,5 +36,6 @@ public sealed class GanttRenderer : DiagramRendererBase
             context.DrawRect(nodeLayout.Bounds, taskFill, taskStroke);
             DrawLabel(context, id, nodeLayout.Bounds, textStyle);
         }
+        return layout;
     }
 }

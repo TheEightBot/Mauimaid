@@ -22,7 +22,7 @@ public sealed class SkiaFontCache : IDisposable
                       : bold           ? SKFontStyle.Bold
                       : italic         ? SKFontStyle.Italic
                       :                  SKFontStyle.Normal;
-        var effectiveFamily = string.IsNullOrEmpty(family) ? "sans-serif" : family;
+        var effectiveFamily = ParseFirstFontFamily(family);
         var key = (effectiveFamily, size, fontStyle);
 
         if (_fontCache.TryGetValue(key, out var cached)) return cached;
@@ -31,6 +31,18 @@ public sealed class SkiaFontCache : IDisposable
         var font = new SKFont(typeface, size);
         _fontCache[key] = font;
         return font;
+    }
+
+    /// <summary>Extracts the first usable family name from a CSS font-family stack.</summary>
+    private static string ParseFirstFontFamily(string? fontFamily)
+    {
+        if (string.IsNullOrWhiteSpace(fontFamily)) return "sans-serif";
+        foreach (var part in fontFamily.Split(','))
+        {
+            var name = part.Trim().Trim('"', '\'').Trim();
+            if (!string.IsNullOrEmpty(name)) return name;
+        }
+        return "sans-serif";
     }
 
     private SKTypeface GetTypeface(string family, SKFontStyle style)

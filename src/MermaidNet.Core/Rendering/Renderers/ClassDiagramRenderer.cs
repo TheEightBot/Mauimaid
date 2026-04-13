@@ -10,14 +10,16 @@ public sealed class ClassDiagramRenderer : DiagramRendererBase
 {
     public override DiagramType DiagramType => DiagramType.ClassDiagram;
 
-    public override async ValueTask RenderAsync(
+    public override async ValueTask<DiagramLayout> RenderAsync(
         DiagramModel diagram, IRenderContext context, RenderOptions options,
         CancellationToken cancellationToken = default)
     {
         var cd     = (ClassDiagram)diagram;
         var theme  = ResolveTheme(options);
         var layout = await LayoutEngineFactory.GetRequiredEngine(DiagramType)
-            .ComputeLayoutAsync(diagram, LayoutOptions.Default, cancellationToken);
+            .ComputeLayoutAsync(diagram,
+                new LayoutOptions { TextMeasurer = t => context.MeasureText(t, DefaultText(theme)) },
+                cancellationToken);
 
         context.Clear(options.Background);
 
@@ -42,5 +44,6 @@ public sealed class ClassDiagramRenderer : DiagramRendererBase
                 nodeLayout.Bounds.X, nodeLayout.Bounds.Y,
                 nodeLayout.Bounds.Width, headerH), text);
         }
+        return layout;
     }
 }
